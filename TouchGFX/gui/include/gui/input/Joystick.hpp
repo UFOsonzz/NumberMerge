@@ -23,8 +23,10 @@ public:
         const int center = 2048;
         const int deadZone = 550;
         const int trigger = 1100;
-        const int dx = static_cast<int>(x) - center;
-        const int dy = static_cast<int>(y) - center;
+        // The joystick is mounted with its axes rotated relative to the LCD.
+        // PA5 increases to the right; PA0 decreases when moving down.
+        const int dx = static_cast<int>(y) - center;
+        const int dy = center - static_cast<int>(x);
         const int absX = dx < 0 ? -dx : dx;
         const int absY = dy < 0 ? -dy : dy;
 

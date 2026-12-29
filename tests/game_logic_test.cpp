@@ -101,14 +101,14 @@ int main()
     Joystick joystick;
     assert(joystick.read(0, 2048) == MoveDirection::None);
     assert(joystick.read(2048, 2048) == MoveDirection::None);
-    assert(joystick.read(0, 2048) == MoveDirection::Left);
+    assert(joystick.read(0, 2048) == MoveDirection::Down);
     assert(joystick.read(0, 2048) == MoveDirection::None);
     assert(joystick.read(2048, 2048) == MoveDirection::None);
-    assert(joystick.read(4095, 2048) == MoveDirection::Right);
+    assert(joystick.read(4095, 2048) == MoveDirection::Up);
     joystick.read(2048, 2048);
-    assert(joystick.read(2048, 0) == MoveDirection::Up);
+    assert(joystick.read(2048, 0) == MoveDirection::Left);
     joystick.read(2048, 2048);
-    assert(joystick.read(2048, 4095) == MoveDirection::Down);
+    assert(joystick.read(2048, 4095) == MoveDirection::Right);
 
     std::puts("Game logic and joystick tests passed.");
 }
