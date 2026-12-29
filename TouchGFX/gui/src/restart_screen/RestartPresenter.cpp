@@ -9,7 +9,8 @@ RestartPresenter::RestartPresenter(RestartView& v)
 
 void RestartPresenter::activate()
 {
-
+    model->finishGame();
+    view.updateScores(model->getScore(), model->getBestScore());
 }
 
 void RestartPresenter::deactivate()

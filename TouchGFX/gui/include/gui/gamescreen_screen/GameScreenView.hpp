@@ -11,6 +11,9 @@ public:
     virtual ~GameScreenView() {}
     virtual void setupScreen();
     virtual void tearDownScreen();
+    void handleKeyEvent(uint8_t key) override;
+    void updateBoardUI();
+    void showGameOver();
 protected:
 };
 

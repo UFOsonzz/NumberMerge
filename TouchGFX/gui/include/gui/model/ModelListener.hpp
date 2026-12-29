@@ -10,6 +10,9 @@ public:
     
     virtual ~ModelListener() {}
 
+    virtual void boardChanged() {}
+    virtual void gameEnded() {}
+
     void bind(Model* m)
     {
         model = m;

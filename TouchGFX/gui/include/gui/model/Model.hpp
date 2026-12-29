@@ -1,6 +1,8 @@
 #ifndef MODEL_HPP
 #define MODEL_HPP
 
+#include <gui/game/GameLogic.hpp>
+
 class ModelListener;
 
 class Model
@@ -14,8 +16,26 @@ public:
     }
 
     void tick();
+    void enterGame();
+    void pauseGame();
+    void finishGame();
+    bool move(Direction direction);
+
+    int getCell(int row, int col) const;
+    int getScore() const;
+    int getBestScore() const;
+
 protected:
     ModelListener* modelListener;
+
+private:
+    enum class State { Idle, Playing, Paused, Finished };
+
+    GameLogic game;
+    Joystick joystick;
+    State state;
+    uint32_t tickCount;
+    int bestScore;
 };
 
 #endif // MODEL_HPP

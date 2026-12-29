@@ -11,6 +11,7 @@ public:
     virtual ~RestartView() {}
     virtual void setupScreen();
     virtual void tearDownScreen();
+    void updateScores(int score, int bestScore);
 protected:
 };
 

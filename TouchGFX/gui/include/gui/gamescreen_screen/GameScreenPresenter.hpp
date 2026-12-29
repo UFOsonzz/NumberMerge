@@ -27,6 +27,13 @@ public:
 
     virtual ~GameScreenPresenter() {}
 
+    void move(Direction direction);
+    int getCell(int row, int col) const;
+    int getScore() const;
+    int getBestScore() const;
+    void boardChanged() override;
+    void gameEnded() override;
+
 private:
     GameScreenPresenter();
 
