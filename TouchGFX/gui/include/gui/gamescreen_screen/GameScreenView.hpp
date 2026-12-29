@@ -13,6 +13,7 @@ public:
     virtual void tearDownScreen();
     void handleKeyEvent(uint8_t key) override;
     void updateBoardUI();
+    void undoPressed() override;
     void showGameOver();
 protected:
 };

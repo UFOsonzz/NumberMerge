@@ -28,6 +28,9 @@ public:
     virtual ~GameScreenPresenter() {}
 
     void move(Direction direction);
+    void undo();
+    bool hasUndo() const;
+    int getUndoCount() const;
     int getCell(int row, int col) const;
     int getScore() const;
     int getBestScore() const;

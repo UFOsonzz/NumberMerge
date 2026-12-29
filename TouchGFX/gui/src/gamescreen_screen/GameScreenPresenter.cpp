@@ -21,6 +21,21 @@ void GameScreenPresenter::move(Direction direction)
     model->move(direction);
 }
 
+void GameScreenPresenter::undo()
+{
+    model->undo();
+}
+
+bool GameScreenPresenter::hasUndo() const
+{
+    return model->hasUndo();
+}
+
+int GameScreenPresenter::getUndoCount() const
+{
+    return model->getUndoCount();
+}
+
 int GameScreenPresenter::getCell(int row, int col) const
 {
     return model->getCell(row, col);

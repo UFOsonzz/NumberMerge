@@ -81,6 +81,31 @@ bool Model::move(Direction direction)
     return true;
 }
 
+bool Model::undo()
+{
+    if (state != State::Playing || !game.undo())
+    {
+        return false;
+    }
+
+    joystick.reset();
+    if (modelListener)
+    {
+        modelListener->boardChanged();
+    }
+    return true;
+}
+
+bool Model::hasUndo() const
+{
+    return state == State::Playing && game.hasUndo();
+}
+
+int Model::getUndoCount() const
+{
+    return game.getUndoCount();
+}
+
 int Model::getCell(int row, int col) const
 {
     return game.getCell(row, col);

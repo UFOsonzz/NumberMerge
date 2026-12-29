@@ -20,6 +20,9 @@ public:
     void pauseGame();
     void finishGame();
     bool move(Direction direction);
+    bool undo();
+    bool hasUndo() const;
+    int getUndoCount() const;
 
     int getCell(int row, int col) const;
     int getScore() const;

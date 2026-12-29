@@ -49,6 +49,7 @@ void GameScreenView::handleKeyEvent(uint8_t key)
     case 'd': case 'D': presenter->move(Direction::Right); break;
     case 'w': case 'W': presenter->move(Direction::Up); break;
     case 's': case 'S': presenter->move(Direction::Down); break;
+    case 'u': case 'U': undoPressed(); break;
     default: GameScreenViewBase::handleKeyEvent(key); break;
     }
 }
@@ -98,6 +99,18 @@ void GameScreenView::updateBoardUI()
     touchgfx::Unicode::snprintf(bestTextBuffer, BESTTEXT_SIZE, "%d", presenter->getBestScore());
     scoreText.invalidate();
     bestText.invalidate();
+
+    touchgfx::Unicode::snprintf(undoTextBuffer, UNDOTEXT_SIZE, "%d", presenter->getUndoCount());
+    const bool canUndo = presenter->hasUndo();
+    undoButton.setTouchable(canUndo);
+    undoText.setColor(canUndo ? touchgfx::Color::getColorFromRGB(239, 246, 248) :
+                               touchgfx::Color::getColorFromRGB(169, 190, 208));
+    undoText.invalidate();
+}
+
+void GameScreenView::undoPressed()
+{
+    presenter->undo();
 }
 
 void GameScreenView::showGameOver()

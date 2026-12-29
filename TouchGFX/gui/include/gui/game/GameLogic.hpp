@@ -19,6 +19,9 @@ public:
     void reset(uint32_t seed);
     bool move(Direction direction);
     bool isGameOver() const;
+    bool undo();
+    bool hasUndo() const;
+    int getUndoCount() const;
     int getCell(int row, int col) const;
     int getScore() const;
 
@@ -30,6 +33,11 @@ private:
     Board board;
     int score;
     uint32_t randomState;
+    Board previousBoard;
+    int previousScore;
+    uint32_t previousRandomState;
+    int undoCount;
+    bool undoAvailable;
 
     void spawnTile();
     uint32_t nextRandom();

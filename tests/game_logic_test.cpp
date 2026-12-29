@@ -62,6 +62,42 @@ int main()
     assert(occupied == 2);
     assert(!game.move(Direction::None));
 
+    assert(!game.undo());
+    assert(game.getUndoCount() == 3);
+    const Direction directions[] = {Direction::Left, Direction::Right, Direction::Up, Direction::Down};
+    for (int attempt = 0; attempt < 3; ++attempt)
+    {
+        int before[4][4];
+        for (int row = 0; row < 4; ++row)
+            for (int col = 0; col < 4; ++col)
+                before[row][col] = game.getCell(row, col);
+        int oldScore = game.getScore();
+        bool moved = false;
+        for (Direction direction : directions)
+        {
+            if (game.move(direction))
+            {
+                moved = true;
+                break;
+            }
+        }
+        assert(moved);
+        assert(game.hasUndo());
+        assert(!game.move(Direction::None));
+        assert(game.undo());
+        assert(game.getScore() == oldScore);
+        for (int row = 0; row < 4; ++row)
+            for (int col = 0; col < 4; ++col)
+                assert(game.getCell(row, col) == before[row][col]);
+        assert(!game.undo());
+        assert(game.getUndoCount() == 2 - attempt);
+    }
+    for (Direction direction : directions)
+        if (game.move(direction)) break;
+    assert(!game.hasUndo());
+    game.reset(123);
+    assert(game.getUndoCount() == 3);
+
     Joystick joystick;
     assert(joystick.read(0, 2048) == Direction::None);
     assert(joystick.read(2048, 2048) == Direction::None);

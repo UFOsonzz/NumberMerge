@@ -55,7 +55,9 @@ int& cellAt(GameLogic::Board& board, Direction direction, int line, int offset)
 }
 }
 
-GameLogic::GameLogic() : board{}, score(0), randomState(1)
+GameLogic::GameLogic()
+    : board{}, score(0), randomState(1), previousBoard{}, previousScore(0),
+      previousRandomState(1), undoCount(3), undoAvailable(false)
 {
 }
 
@@ -64,6 +66,8 @@ void GameLogic::reset(uint32_t seed)
     board = Board{};
     score = 0;
     randomState = seed == 0 ? 1 : seed;
+    undoCount = 3;
+    undoAvailable = false;
     spawnTile();
     spawnTile();
 }
@@ -100,14 +104,45 @@ bool GameLogic::slide(Board& target, Direction direction, int& gained)
 
 bool GameLogic::move(Direction direction)
 {
+    Board next = board;
     int gained = 0;
-    if (!slide(board, direction, gained))
+    if (!slide(next, direction, gained))
     {
         return false;
     }
 
+    previousBoard = board;
+    previousScore = score;
+    previousRandomState = randomState;
+    undoAvailable = undoCount > 0;
+    board = next;
     score += gained;
     spawnTile();
+    return true;
+}
+
+bool GameLogic::hasUndo() const
+{
+    return undoAvailable && undoCount > 0;
+}
+
+int GameLogic::getUndoCount() const
+{
+    return undoCount;
+}
+
+bool GameLogic::undo()
+{
+    if (!hasUndo())
+    {
+        return false;
+    }
+
+    board = previousBoard;
+    score = previousScore;
+    randomState = previousRandomState;
+    --undoCount;
+    undoAvailable = false;
     return true;
 }
 
