@@ -92,6 +92,7 @@ const osThreadAttr_t GUI_Task_attributes = {
   .priority = (osPriority_t) osPriorityNormal,
 };
 /* USER CODE BEGIN PV */
+volatile uint16_t joystick_data[2] = {2048, 2048};
 uint8_t isRevD = 0; /* Applicable only for STM32F429I DISCOVERY REVD and above */
 /* USER CODE END PV */
 
@@ -189,6 +190,13 @@ int main(void)
   /* Call PreOsInit function */
   MX_TouchGFX_PreOSInit();
   /* USER CODE BEGIN 2 */
+  if (HAL_ADC_Start_DMA(&hadc1, (uint32_t *)joystick_data, 2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* The GUI polls the circular buffer. Keep DMA error interrupts enabled,
+     but avoid half/full-transfer interrupts on every pair of samples. */
+  __HAL_DMA_DISABLE_IT(&hdma_adc1, DMA_IT_HT | DMA_IT_TC);
 
   /* USER CODE END 2 */
 
