@@ -21,8 +21,8 @@ void Model::tick()
     {
         const uint16_t x = joystick_data[0];
         const uint16_t y = joystick_data[1];
-        const Direction direction = joystick.read(x, y);
-        if (direction != Direction::None)
+        const MoveDirection direction = joystick.read(x, y);
+        if (direction != MoveDirection::None)
         {
             move(direction);
         }
@@ -84,7 +84,7 @@ int Model::getRanking(int index) const
     return ranking[index];
 }
 
-bool Model::move(Direction direction)
+bool Model::move(MoveDirection direction)
 {
     if (state != State::Playing || !game.move(direction))
     {

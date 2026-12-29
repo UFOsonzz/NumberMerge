@@ -19,7 +19,7 @@ public:
     void enterGame();
     void pauseGame();
     void finishGame();
-    bool move(Direction direction);
+    bool move(MoveDirection direction);
     bool undo();
     bool hasUndo() const;
     int getUndoCount() const;

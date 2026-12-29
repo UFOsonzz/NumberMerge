@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-enum class Direction
+enum class MoveDirection
 {
     None, Left, Right, Up, Down
 };
@@ -18,7 +18,7 @@ public:
         ready = false;
     }
 
-    Direction read(uint16_t x, uint16_t y)
+    MoveDirection read(uint16_t x, uint16_t y)
     {
         const int center = 2048;
         const int deadZone = 550;
@@ -31,21 +31,21 @@ public:
         if (absX <= deadZone && absY <= deadZone)
         {
             ready = true;
-            return Direction::None;
+            return MoveDirection::None;
         }
 
         if (!ready || (absX < trigger && absY < trigger))
         {
-            return Direction::None;
+            return MoveDirection::None;
         }
 
         ready = false;
         if (absX >= absY)
         {
-            return dx < 0 ? Direction::Left : Direction::Right;
+            return dx < 0 ? MoveDirection::Left : MoveDirection::Right;
         }
 
-        return dy < 0 ? Direction::Up : Direction::Down;
+        return dy < 0 ? MoveDirection::Up : MoveDirection::Down;
     }
 
 private:

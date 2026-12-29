@@ -38,16 +38,16 @@ int mergeLine(int line[GameLogic::Size])
     return gained;
 }
 
-int& cellAt(GameLogic::Board& board, Direction direction, int line, int offset)
+int& cellAt(GameLogic::Board& board, MoveDirection direction, int line, int offset)
 {
     const int last = GameLogic::Size - 1;
     switch (direction)
     {
-    case Direction::Right:
+    case MoveDirection::Right:
         return board.cells[line][last - offset];
-    case Direction::Up:
+    case MoveDirection::Up:
         return board.cells[offset][line];
-    case Direction::Down:
+    case MoveDirection::Down:
         return board.cells[last - offset][line];
     default:
         return board.cells[line][offset];
@@ -72,10 +72,10 @@ void GameLogic::reset(uint32_t seed)
     spawnTile();
 }
 
-bool GameLogic::slide(Board& target, Direction direction, int& gained)
+bool GameLogic::slide(Board& target, MoveDirection direction, int& gained)
 {
     gained = 0;
-    if (direction == Direction::None)
+    if (direction == MoveDirection::None)
     {
         return false;
     }
@@ -102,7 +102,7 @@ bool GameLogic::slide(Board& target, Direction direction, int& gained)
     return changed;
 }
 
-bool GameLogic::move(Direction direction)
+bool GameLogic::move(MoveDirection direction)
 {
     Board next = board;
     int gained = 0;

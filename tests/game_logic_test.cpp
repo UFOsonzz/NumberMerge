@@ -14,31 +14,31 @@ int main()
 {
     int gained = 0;
     GameLogic::Board board = {{{2, 0, 2, 4}, {2, 2, 2, 2}, {4, 4, 8, 8}, {0, 0, 0, 0}}};
-    assert(GameLogic::slide(board, Direction::Left, gained));
+    assert(GameLogic::slide(board, MoveDirection::Left, gained));
     expectLine(board, 4, 4, 0, 0);
     assert(board.cells[1][0] == 4 && board.cells[1][1] == 4);
     assert(board.cells[2][0] == 8 && board.cells[2][1] == 16);
     assert(gained == 36);
 
     board = GameLogic::Board{{{2, 2, 4, 0}}};
-    assert(GameLogic::slide(board, Direction::Right, gained));
+    assert(GameLogic::slide(board, MoveDirection::Right, gained));
     expectLine(board, 0, 0, 4, 4);
     assert(gained == 4);
 
     board = GameLogic::Board{{{2}, {0}, {2}, {4}}};
-    assert(GameLogic::slide(board, Direction::Up, gained));
+    assert(GameLogic::slide(board, MoveDirection::Up, gained));
     assert(board.cells[0][0] == 4 && board.cells[1][0] == 4);
     assert(board.cells[2][0] == 0 && board.cells[3][0] == 0);
     assert(gained == 4);
 
     board = GameLogic::Board{{{2}, {0}, {2}, {4}}};
-    assert(GameLogic::slide(board, Direction::Down, gained));
+    assert(GameLogic::slide(board, MoveDirection::Down, gained));
     assert(board.cells[0][0] == 0 && board.cells[1][0] == 0);
     assert(board.cells[2][0] == 4 && board.cells[3][0] == 4);
     assert(gained == 4);
 
     board = GameLogic::Board{{{2, 4, 8, 16}}};
-    assert(!GameLogic::slide(board, Direction::Left, gained));
+    assert(!GameLogic::slide(board, MoveDirection::Left, gained));
     assert(gained == 0);
 
     board = GameLogic::Board{{{2, 4, 2, 4}, {4, 2, 4, 2}, {2, 4, 2, 4}, {4, 2, 4, 2}}};
@@ -60,11 +60,11 @@ int main()
         }
     }
     assert(occupied == 2);
-    assert(!game.move(Direction::None));
+    assert(!game.move(MoveDirection::None));
 
     assert(!game.undo());
     assert(game.getUndoCount() == 3);
-    const Direction directions[] = {Direction::Left, Direction::Right, Direction::Up, Direction::Down};
+    const MoveDirection directions[] = {MoveDirection::Left, MoveDirection::Right, MoveDirection::Up, MoveDirection::Down};
     for (int attempt = 0; attempt < 3; ++attempt)
     {
         int before[4][4];
@@ -73,7 +73,7 @@ int main()
                 before[row][col] = game.getCell(row, col);
         int oldScore = game.getScore();
         bool moved = false;
-        for (Direction direction : directions)
+        for (MoveDirection direction : directions)
         {
             if (game.move(direction))
             {
@@ -83,7 +83,7 @@ int main()
         }
         assert(moved);
         assert(game.hasUndo());
-        assert(!game.move(Direction::None));
+        assert(!game.move(MoveDirection::None));
         assert(game.undo());
         assert(game.getScore() == oldScore);
         for (int row = 0; row < 4; ++row)
@@ -92,23 +92,23 @@ int main()
         assert(!game.undo());
         assert(game.getUndoCount() == 2 - attempt);
     }
-    for (Direction direction : directions)
+    for (MoveDirection direction : directions)
         if (game.move(direction)) break;
     assert(!game.hasUndo());
     game.reset(123);
     assert(game.getUndoCount() == 3);
 
     Joystick joystick;
-    assert(joystick.read(0, 2048) == Direction::None);
-    assert(joystick.read(2048, 2048) == Direction::None);
-    assert(joystick.read(0, 2048) == Direction::Left);
-    assert(joystick.read(0, 2048) == Direction::None);
-    assert(joystick.read(2048, 2048) == Direction::None);
-    assert(joystick.read(4095, 2048) == Direction::Right);
+    assert(joystick.read(0, 2048) == MoveDirection::None);
+    assert(joystick.read(2048, 2048) == MoveDirection::None);
+    assert(joystick.read(0, 2048) == MoveDirection::Left);
+    assert(joystick.read(0, 2048) == MoveDirection::None);
+    assert(joystick.read(2048, 2048) == MoveDirection::None);
+    assert(joystick.read(4095, 2048) == MoveDirection::Right);
     joystick.read(2048, 2048);
-    assert(joystick.read(2048, 0) == Direction::Up);
+    assert(joystick.read(2048, 0) == MoveDirection::Up);
     joystick.read(2048, 2048);
-    assert(joystick.read(2048, 4095) == Direction::Down);
+    assert(joystick.read(2048, 4095) == MoveDirection::Down);
 
     std::puts("Game logic and joystick tests passed.");
 }

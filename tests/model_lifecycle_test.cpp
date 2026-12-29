@@ -22,14 +22,14 @@ int main()
     Listener listener;
     model.bind(&listener);
 
-    assert(!model.move(Direction::Left));
+    assert(!model.move(MoveDirection::Left));
     model.enterGame();
     int before[4][4];
     for (int row = 0; row < 4; ++row)
         for (int col = 0; col < 4; ++col)
             before[row][col] = model.getCell(row, col);
     model.pauseGame();
-    assert(!model.move(Direction::Left));
+    assert(!model.move(MoveDirection::Left));
     model.enterGame();
     for (int row = 0; row < 4; ++row)
         for (int col = 0; col < 4; ++col)
@@ -37,7 +37,7 @@ int main()
 
     std::vector<int> scores;
     int highest = 0;
-    const Direction directions[] = {Direction::Left, Direction::Up, Direction::Right, Direction::Down};
+    const MoveDirection directions[] = {MoveDirection::Left, MoveDirection::Up, MoveDirection::Right, MoveDirection::Down};
 
     for (int run = 0; run < 8; ++run)
     {
@@ -52,7 +52,7 @@ int main()
         highest = std::max(highest, score);
         model.finishGame();
         model.finishGame(); // Screen activation can call this a second time.
-        assert(!model.move(Direction::Left));
+        assert(!model.move(MoveDirection::Left));
         assert(!model.undo());
         assert(model.getBestScore() == highest);
     }

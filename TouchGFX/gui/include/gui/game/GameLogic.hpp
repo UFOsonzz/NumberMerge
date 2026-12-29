@@ -17,7 +17,7 @@ public:
     GameLogic();
 
     void reset(uint32_t seed);
-    bool move(Direction direction);
+    bool move(MoveDirection direction);
     bool isGameOver() const;
     bool undo();
     bool hasUndo() const;
@@ -26,7 +26,7 @@ public:
     int getScore() const;
 
     // Move an arbitrary board without generating a tile.
-    static bool slide(Board& board, Direction direction, int& gained);
+    static bool slide(Board& board, MoveDirection direction, int& gained);
     static bool hasMoves(const Board& board);
 
 private:

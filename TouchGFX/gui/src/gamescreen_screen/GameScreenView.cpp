@@ -45,10 +45,10 @@ void GameScreenView::handleKeyEvent(uint8_t key)
 {
     switch (key)
     {
-    case 'a': case 'A': presenter->move(Direction::Left); break;
-    case 'd': case 'D': presenter->move(Direction::Right); break;
-    case 'w': case 'W': presenter->move(Direction::Up); break;
-    case 's': case 'S': presenter->move(Direction::Down); break;
+    case 'a': case 'A': presenter->move(MoveDirection::Left); break;
+    case 'd': case 'D': presenter->move(MoveDirection::Right); break;
+    case 'w': case 'W': presenter->move(MoveDirection::Up); break;
+    case 's': case 'S': presenter->move(MoveDirection::Down); break;
     case 'u': case 'U': undoPressed(); break;
     default: GameScreenViewBase::handleKeyEvent(key); break;
     }

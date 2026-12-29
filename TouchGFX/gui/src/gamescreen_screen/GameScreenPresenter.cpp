@@ -16,7 +16,7 @@ void GameScreenPresenter::deactivate()
     model->pauseGame();
 }
 
-void GameScreenPresenter::move(Direction direction)
+void GameScreenPresenter::move(MoveDirection direction)
 {
     model->move(direction);
 }

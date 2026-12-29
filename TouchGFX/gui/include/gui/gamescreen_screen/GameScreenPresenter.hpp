@@ -27,7 +27,7 @@ public:
 
     virtual ~GameScreenPresenter() {}
 
-    void move(Direction direction);
+    void move(MoveDirection direction);
     void undo();
     bool hasUndo() const;
     int getUndoCount() const;
