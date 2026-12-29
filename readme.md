@@ -32,6 +32,47 @@ ADC1 hoạt động ở chế độ quét hai kênh với độ phân giải 12 
 
 ## 3. Kiến trúc phần mềm
 
+### 3.1. Cấu trúc thư mục
+
+Project được tổ chức thành các nhóm mã nguồn điều khiển phần cứng, middleware, thuật toán game và giao diện đồ họa. Các thư mục và file quan trọng có cấu trúc như sau.
+
+```text
+NumberMerge/
+├── NumberMerge.ioc                  # Cấu hình ngoại vi STM32CubeMX
+├── STM32F429XX_FLASH.ld             # Phân bố các vùng nhớ
+├── Core/
+│   ├── Inc/                        # Header và cấu hình HAL, FreeRTOS
+│   ├── Src/
+│   │   ├── main.c                  # Khởi tạo ngoại vi và chạy RTOS
+│   │   ├── stm32f4xx_hal_msp.c       # Cấu hình GPIO, ADC, DMA cấp thấp
+│   │   └── stm32f4xx_it.c            # Các hàm xử lý ngắt
+│   └── Startup/                    # Reset_Handler, vector ngắt
+├── Drivers/                        # CMSIS, HAL và BSP
+├── Middlewares/                    # Thư viện FreeRTOS và TouchGFX
+├── TouchGFX/
+│   ├── NumberMerge.touchgfx        # Project thiết kế giao diện
+│   ├── App/                        # Điểm khởi tạo và task TouchGFX
+│   ├── target/                     # HAL đồ họa, driver cảm ứng
+│   ├── assets/                     # Hình ảnh, font và nội dung văn bản
+│   ├── generated/                  # Mã giao diện do Designer tự sinh
+│   └── gui/
+│       ├── include/gui/
+│       │   ├── input/Joystick.hpp  # Nhận dạng hướng joystick
+│       │   ├── game/GameLogic.hpp  # Khai báo thuật toán game
+│       │   ├── model/              # Model, ModelListener
+│       │   └── *_screen/           # Khai báo View, Presenter
+│       └── src/
+│           ├── game/GameLogic.cpp  # Cài đặt thuật toán game
+│           ├── model/Model.cpp     # Điều phối dữ liệu và trạng thái
+│           └── *_screen/           # Cài đặt View, Presenter từng màn hình
+├── STM32CubeIDE/                    # Cấu hình build và debug
+├── tests/                           # Kiểm thử C++ độc lập
+├── docs/images/                     # Ảnh minh họa sản phẩm
+└── readme.md
+```
+
+### 3.2. Mô hình Model–View–Presenter
+
 Ứng dụng được tổ chức theo mô hình Model–View–Presenter (MVP) của TouchGFX. FreeRTOS quản lý luồng chạy, trong đó GUI Task xử lý sự kiện cảm ứng, đọc dữ liệu joystick, cập nhật logic game và giao diện.
 
 ```mermaid
@@ -49,10 +90,73 @@ flowchart TD
 | Firmware | Khởi tạo ngoại vi, đọc tín hiệu joystick bằng ADC/DMA |
 | GameLogic | Xử lý di chuyển, gộp số, sinh ô, tính điểm, Undo và kiểm tra kết thúc ván |
 | Model | Quản lý trạng thái ván chơi, điều phối dữ liệu và lưu bảng xếp hạng |
+| ModelListener | Cung cấp các hàm thông báo thay đổi dữ liệu hoặc kết thúc ván cho Presenter |
 | Presenter | Trao đổi dữ liệu và sự kiện giữa Model và View |
 | View | Hiển thị bàn cờ, điểm số và xử lý tương tác giao diện |
 
-## 4. Chức năng và kết quả thực hiện
+Model có vòng đời xuyên suốt ứng dụng, trong khi View và Presenter được TouchGFX tạo và liên kết khi chuyển màn hình. Cách tổ chức này giúp lưu giữ bàn cờ, điểm số và trạng thái ván chơi khi người dùng mở màn hình xác nhận thoát rồi quay trở lại.
+
+## 4. Các luồng xử lý chính
+
+### 4.1. Thu nhận và xử lý tín hiệu joystick
+
+Hàm `HAL_ADC_Start_DMA()` trong `main.c` khởi động ADC1 và DMA2. ADC1 quét PA0 và PA5 với độ phân giải 12 bit, thời gian lấy mẫu 480 chu kỳ. DMA2 Stream 0, Channel 0 hoạt động ở chế độ Circular, tự động ghi kết quả vào mảng hai phần tử 16 bit.
+
+```text
+Joystick → ADC1 → DMA2 → joystick_data[2]
+                             ↓
+                      Model::tick()
+                             ↓
+                      Joystick::read()
+                             ↓
+                      MoveDirection
+```
+
+Hàm `Joystick::read()` sử dụng giá trị tâm khoảng 2048, vùng chết 550 và ngưỡng kích hoạt 1100 để nhận dạng hướng gạt. Phần mềm so sánh độ lệch tuyệt đối của hai trục và chọn hướng có độ lệch lớn hơn. Biến trạng thái `ready` bảo đảm mỗi lần gạt chỉ tạo một lượt di chuyển, sau đó joystick phải trở về vùng tâm để nhận thao tác tiếp theo.
+
+### 4.2. Thuật toán di chuyển và gộp ô
+
+Bàn cờ được lưu trong mảng hai chiều `int cells[4][4]`, trong đó giá trị 0 biểu diễn ô trống. Hàm `GameLogic::move()` xử lý một lượt di chuyển theo bốn hướng.
+
+1. Xác định thứ tự đọc từng hàng hoặc cột theo hướng gạt bằng hàm `cellAt()`.
+2. Dồn các ô khác 0 và gộp hai ô liền kề có cùng giá trị bằng hàm `mergeLine()`. Mỗi ô chỉ được tham gia gộp một lần trong một lượt.
+3. So sánh bàn cờ sau khi di chuyển với trạng thái trước đó.
+4. Với nước đi hợp lệ, cộng điểm bằng tổng giá trị các ô vừa được gộp và sinh một ô số mới ngẫu nhiên. Ô mới có xác suất khoảng 90% là số 2 và 10% là số 4.
+5. Kiểm tra điều kiện kết thúc ván. Game Over xảy ra khi không còn ô trống và không còn cặp ô liền kề cùng giá trị.
+
+Ví dụ dồn hàng `[2, 0, 2, 4]` sang trái thu được `[4, 4, 0, 0]` trước khi sinh ô mới. Điểm được cộng thêm 4.
+
+### 4.3. Luồng điều khiển game và hiển thị
+
+Sau khi Reset, chương trình chạy `main()` để khởi tạo phần cứng, TouchGFX và FreeRTOS. GUI Task bắt đầu xử lý các frame theo tín hiệu đồng bộ VSync của LCD.
+
+Khi người chơi nhấn PLAY, callback của `StartGameViewBase` yêu cầu chuyển sang GameScreen. `GameScreenPresenter::activate()` gọi `Model::enterGame()` và khởi tạo bàn cờ với hai ô số ngẫu nhiên.
+
+Trong quá trình chơi, luồng cập nhật bàn cờ diễn ra như sau.
+
+```text
+FrontendApplication::handleTickEvent()
+    → Model::tick()
+    → Joystick::read()
+    → Model::move()
+    → GameLogic::move()
+    → ModelListener::boardChanged()
+    → GameScreenPresenter::boardChanged()
+    → GameScreenView::updateBoardUI()
+    → LCD
+```
+
+View lấy giá trị từ Presenter, chuyển số thành chuỗi Unicode, cập nhật màu và nội dung của 16 ô, sau đó gọi `invalidate()` để TouchGFX vẽ lại các vùng thay đổi. Dữ liệu đồ họa được lưu trong framebuffer trên SDRAM và hiển thị thông qua LTDC.
+
+### 4.4. Undo, điểm số và bảng xếp hạng
+
+Trước mỗi nước đi hợp lệ, GameLogic lưu lại bàn cờ, điểm số và trạng thái sinh số ngẫu nhiên. Khi nhấn Undo, các dữ liệu này được khôi phục và số lượt Undo giảm đi một. Mỗi ván có tối đa 3 lượt Undo và người chơi cần thực hiện một nước đi hợp lệ mới được Undo tiếp.
+
+Model quản lý bốn trạng thái Idle, Playing, Paused và Finished. Khi mở màn hình xác nhận kết thúc, game chuyển sang Paused. Chọn RESUME sẽ tiếp tục trên bàn cờ hiện tại. Khi kết thúc ván, Model đưa điểm cuối ván vào bảng xếp hạng 5 điểm cao nhất, được sắp xếp giảm dần và lưu trong RAM.
+
+Best Score được xác định bằng giá trị lớn nhất giữa điểm của ván hiện tại và điểm đứng đầu bảng xếp hạng, bảo đảm nhất quán cả khi người chơi sử dụng Undo.
+
+## 5. Chức năng và kết quả thực hiện
 
 - Bàn cờ 4 × 4, điều khiển theo bốn hướng bằng joystick.
 - Dồn và gộp các ô cùng giá trị, sinh ô mới sau mỗi nước đi hợp lệ.
@@ -70,7 +174,7 @@ Project đã được nạp và chạy trên kit STM32F429I-DISCOVERY. Các ản
 | :---: | :---: | :---: |
 | <img src="docs/images/quitmenu.jpg" width="220" alt="Màn hình xác nhận kết thúc ván"> | <img src="docs/images/gameovermenu.jpg" width="220" alt="Màn hình kết quả ván chơi"> | <img src="docs/images/topscores.jpg" width="220" alt="Màn hình bảng xếp hạng"> |
 
-## 5. Phân công công việc
+## 6. Phân công công việc
 
 | Thành viên | MSSV | Công việc phụ trách |
 | --- | --- | --- |
@@ -79,7 +183,7 @@ Project đã được nạp và chạy trên kit STM32F429I-DISCOVERY. Các ản
 | Hoàng Thế Hiếu | 202400043 | Xây dựng các lớp View và Presenter, tích hợp dữ liệu game với giao diện và xử lý sự kiện tương tác. |
 | Phạm Văn Sâm | 202400114 | Thiết kế giao diện đồ họa, bố trí widget và thiết lập tương tác giữa các màn hình bằng TouchGFX Designer. |
 
-## 6. Hướng dẫn chạy project
+## 7. Hướng dẫn chạy project
 
 1. Mở `NumberMerge.ioc` bằng STM32CubeMX để xem hoặc điều chỉnh cấu hình phần cứng.
 2. Mở `TouchGFX/NumberMerge.touchgfx` trong TouchGFX Designer để chỉnh sửa giao diện. Chọn **Generate Code** sau khi thay đổi.
