@@ -9,7 +9,7 @@ extern volatile uint16_t joystick_data[2];
 
 Model::Model()
     : modelListener(0), game(), joystick(), state(State::Idle),
-      tickCount(0), bestScore(0)
+      tickCount(0), bestScore(0), ranking{}
 {
 }
 
@@ -50,7 +50,38 @@ void Model::pauseGame()
 
 void Model::finishGame()
 {
+    if (state == State::Idle || state == State::Finished)
+    {
+        return;
+    }
+
+    recordScore(game.getScore());
     state = State::Finished;
+}
+
+void Model::recordScore(int score)
+{
+    for (int i = 0; i < 5; ++i)
+    {
+        if (score > ranking[i])
+        {
+            for (int j = 4; j > i; --j)
+            {
+                ranking[j] = ranking[j - 1];
+            }
+            ranking[i] = score;
+            break;
+        }
+    }
+}
+
+int Model::getRanking(int index) const
+{
+    if (index < 0 || index >= 5)
+    {
+        return 0;
+    }
+    return ranking[index];
 }
 
 bool Model::move(Direction direction)

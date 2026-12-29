@@ -11,6 +11,7 @@ public:
     virtual ~RankingScreenView() {}
     virtual void setupScreen();
     virtual void tearDownScreen();
+    void updateRanking();
 protected:
 };
 

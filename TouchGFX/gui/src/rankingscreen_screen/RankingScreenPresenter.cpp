@@ -9,7 +9,12 @@ RankingScreenPresenter::RankingScreenPresenter(RankingScreenView& v)
 
 void RankingScreenPresenter::activate()
 {
+    view.updateRanking();
+}
 
+int RankingScreenPresenter::getRanking(int index) const
+{
+    return model->getRanking(index);
 }
 
 void RankingScreenPresenter::deactivate()

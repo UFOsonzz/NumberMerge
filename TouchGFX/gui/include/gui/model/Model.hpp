@@ -27,6 +27,7 @@ public:
     int getCell(int row, int col) const;
     int getScore() const;
     int getBestScore() const;
+    int getRanking(int index) const;
 
 protected:
     ModelListener* modelListener;
@@ -39,6 +40,9 @@ private:
     State state;
     uint32_t tickCount;
     int bestScore;
+    int ranking[5];
+
+    void recordScore(int score);
 };
 
 #endif // MODEL_HPP

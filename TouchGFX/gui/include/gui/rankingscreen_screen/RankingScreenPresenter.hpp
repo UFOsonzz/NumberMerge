@@ -27,6 +27,8 @@ public:
 
     virtual ~RankingScreenPresenter() {}
 
+    int getRanking(int index) const;
+
 private:
     RankingScreenPresenter();
 
