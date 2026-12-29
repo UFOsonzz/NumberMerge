@@ -184,6 +184,75 @@
     <Filter Include="Header Files\generated\simulator\include\simulator\video">
       <UniqueIdentifier>D9538D4A-C1F6-CF0F-3DBF-499B682C9005</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\gui\restart_screen">
+      <UniqueIdentifier>CE5298EE-F44F-0334-CF30-B34D421BFE45</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\restart_screen">
+      <UniqueIdentifier>A6E20A44-9594-4DC2-82AC-3544F70DB36B</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\gamescreen_screen">
+      <UniqueIdentifier>9269D7D6-AA8F-55BC-5222-178B852C0A4D</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\rankingscreen_screen">
+      <UniqueIdentifier>E85DD7FE-3472-9EF1-58D5-43C81A54BDE0</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\gamescreen_screen">
+      <UniqueIdentifier>7AD48E1A-E6DF-5C0E-B248-F2C1E2EE069D</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\game">
+      <UniqueIdentifier>6DC9E48F-F8B1-18E0-5E9A-9D8F5FC44487</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\game">
+      <UniqueIdentifier>8D884AE1-D391-2678-9028-D1AC4F214D78</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\confirm_screen">
+      <UniqueIdentifier>392C5CC6-A14F-FFC6-6B74-2F2C382D3FD2</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\confirm_screen">
+      <UniqueIdentifier>056C3181-FF96-C910-70FC-E99A2A99BD69</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\rankingscreen_screen">
+      <UniqueIdentifier>6418CFD0-DC16-FD6A-6678-4AD264F3C66B</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\input">
+      <UniqueIdentifier>C2C0859B-622B-6865-8EC6-550CDE1AFAE7</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\howtoplay_screen">
+      <UniqueIdentifier>3AA58553-E800-36A2-92E7-65B93D58DAC2</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\howtoplay_screen">
+      <UniqueIdentifier>C9413783-1256-FCB4-92F8-65B9FC7D5BC4</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\confirm_screen">
+      <UniqueIdentifier>B4DD8A43-0375-1FE3-B1A0-AE3699092234</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\confirm_screen">
+      <UniqueIdentifier>DC7E8C0E-33A1-E772-3341-AE255286BF3F</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\gamescreen_screen">
+      <UniqueIdentifier>A030E25D-C296-4C2E-AF8D-43C2814206A1</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\gamescreen_screen">
+      <UniqueIdentifier>EE163BC0-9F45-63D4-6046-E4CC0A2097A6</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\howtoplay_screen">
+      <UniqueIdentifier>893F7093-2E2D-B9BD-7DDD-6BDEB0323993</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\howtoplay_screen">
+      <UniqueIdentifier>197BD8E5-6BA3-C5C1-2C5A-023CAA2DA386</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\rankingscreen_screen">
+      <UniqueIdentifier>CFE13207-F63D-4699-7933-AE4B7C15A92F</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\rankingscreen_screen">
+      <UniqueIdentifier>53E636B1-636E-E7F0-64EB-0AD0074160E1</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\restart_screen">
+      <UniqueIdentifier>7DA0DC40-21AD-AB41-9744-A1C32E1AC6BA</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\restart_screen">
+      <UniqueIdentifier>86D75423-C35D-8DA3-B8C2-1983A1C0D768</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(TouchGFXReleasePath)\framework\source\platform\driver\touch\SDL2TouchController.cpp">
@@ -224,6 +293,54 @@
     </ClCompile>
     <ClCompile Include="..\..\generated\gui_generated\src\startgame_screen\StartGameViewBase.cpp">
       <Filter>Source Files\generated\gui_generated\startgame_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\confirm_screen\ConfirmPresenter.cpp">
+      <Filter>Source Files\gui\confirm_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\confirm_screen\ConfirmView.cpp">
+      <Filter>Source Files\gui\confirm_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\confirm_screen\ConfirmViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\confirm_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\game\GameLogic.cpp">
+      <Filter>Source Files\gui\game</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\gamescreen_screen\GameScreenPresenter.cpp">
+      <Filter>Source Files\gui\gamescreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\gamescreen_screen\GameScreenView.cpp">
+      <Filter>Source Files\gui\gamescreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\gamescreen_screen\GameScreenViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\gamescreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\howtoplay_screen\HowToPlayPresenter.cpp">
+      <Filter>Source Files\gui\howtoplay_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\howtoplay_screen\HowToPlayView.cpp">
+      <Filter>Source Files\gui\howtoplay_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\howtoplay_screen\HowToPlayViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\howtoplay_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\rankingscreen_screen\RankingScreenPresenter.cpp">
+      <Filter>Source Files\gui\rankingscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\rankingscreen_screen\RankingScreenView.cpp">
+      <Filter>Source Files\gui\rankingscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\rankingscreen_screen\RankingScreenViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\rankingscreen_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\restart_screen\RestartPresenter.cpp">
+      <Filter>Source Files\gui\restart_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\restart_screen\RestartView.cpp">
+      <Filter>Source Files\gui\restart_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\restart_screen\RestartViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\restart_screen</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -675,6 +792,57 @@
     </ClInclude>
     <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\startgame_screen\StartGameViewBase.hpp">
       <Filter>Header Files\generated\gui_generated\startgame_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\confirm_screen\ConfirmPresenter.hpp">
+      <Filter>Header Files\gui\confirm_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\confirm_screen\ConfirmView.hpp">
+      <Filter>Header Files\gui\confirm_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\confirm_screen\ConfirmViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\confirm_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\game\GameLogic.hpp">
+      <Filter>Header Files\gui\game</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\gamescreen_screen\GameScreenPresenter.hpp">
+      <Filter>Header Files\gui\gamescreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\gamescreen_screen\GameScreenView.hpp">
+      <Filter>Header Files\gui\gamescreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\gamescreen_screen\GameScreenViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\gamescreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\howtoplay_screen\HowToPlayPresenter.hpp">
+      <Filter>Header Files\gui\howtoplay_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\howtoplay_screen\HowToPlayView.hpp">
+      <Filter>Header Files\gui\howtoplay_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\howtoplay_screen\HowToPlayViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\howtoplay_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\input\Joystick.hpp">
+      <Filter>Header Files\gui\input</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\rankingscreen_screen\RankingScreenPresenter.hpp">
+      <Filter>Header Files\gui\rankingscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\rankingscreen_screen\RankingScreenView.hpp">
+      <Filter>Header Files\gui\rankingscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\rankingscreen_screen\RankingScreenViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\rankingscreen_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\restart_screen\RestartPresenter.hpp">
+      <Filter>Header Files\gui\restart_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\restart_screen\RestartView.hpp">
+      <Filter>Header Files\gui\restart_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\restart_screen\RestartViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\restart_screen</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

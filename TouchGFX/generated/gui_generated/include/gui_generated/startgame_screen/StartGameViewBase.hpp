@@ -9,6 +9,7 @@
 #include <gui/startgame_screen/StartGamePresenter.hpp>
 #include <touchgfx/widgets/Box.hpp>
 #include <touchgfx/widgets/TextArea.hpp>
+#include <touchgfx/widgets/ButtonWithLabel.hpp>
 
 class StartGameViewBase : public touchgfx::View<StartGamePresenter>
 {
@@ -26,10 +27,32 @@ protected:
      * Member Declarations
      */
     touchgfx::Box __background;
-    touchgfx::Box box1;
+    touchgfx::Box background;
     touchgfx::TextArea titleText;
+    touchgfx::TextArea subtitleText;
+    touchgfx::Box previewBox0;
+    touchgfx::TextArea previewValue0;
+    touchgfx::Box previewBox1;
+    touchgfx::TextArea previewValue1;
+    touchgfx::Box previewBox2;
+    touchgfx::TextArea previewValue2;
+    touchgfx::Box previewBox3;
+    touchgfx::TextArea previewValue3;
+    touchgfx::ButtonWithLabel playButton;
+    touchgfx::ButtonWithLabel helpButton;
+    touchgfx::ButtonWithLabel rankingButton;
 
 private:
+
+    /*
+     * Callback Declarations
+     */
+    touchgfx::Callback<StartGameViewBase, const touchgfx::AbstractButton&> buttonCallback;
+
+    /*
+     * Callback Handler Declarations
+     */
+    void buttonCallbackHandler(const touchgfx::AbstractButton& src);
 
 };
 

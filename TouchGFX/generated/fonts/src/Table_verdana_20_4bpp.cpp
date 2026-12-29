@@ -5,14 +5,19 @@
 FONT_TABLE_LOCATION_FLASH_PRAGMA
 KEEP extern const touchgfx::GlyphNode glyphs_verdana_20_4bpp[] FONT_TABLE_LOCATION_FLASH_ATTRIBUTE = {
     {     0, 0x0020,   0,   0,   0,   0,   7,   0,   0, 0x00 },
-    {     0, 0x003F,   9,  14,  14,   1,  11,   0,   0, 0x00 },
-    {    70, 0x0042,  12,  14,  14,   1,  14,   0,   0, 0x00 },
-    {   154, 0x0045,  11,  14,  14,   1,  13,   0,   0, 0x00 },
-    {   238, 0x0047,  14,  14,  14,   1,  16,   0,   0, 0x00 },
-    {   336, 0x004D,  14,  14,  14,   1,  17,   0,   0, 0x00 },
-    {   434, 0x004E,  13,  14,  14,   1,  15,   0,   0, 0x00 },
-    {   532, 0x0052,  13,  14,  14,   1,  14,   0,   0, 0x00 },
-    {   630, 0x0055,  12,  14,  14,   1,  15,   0,   0, 0x00 }
+    {     0, 0x002B,  13,  12,  12,   2,  16,   0,   0, 0x00 },
+    {    84, 0x0030,  11,  14,  14,   1,  13,   0,   0, 0x00 },
+    {   168, 0x0031,   9,  14,  14,   2,  13,   0,   0, 0x00 },
+    {   238, 0x0032,  11,  14,  14,   1,  13,   0,   0, 0x00 },
+    {   322, 0x0033,  11,  14,  14,   1,  13,   0,   0, 0x00 },
+    {   406, 0x0034,  12,  14,  14,   0,  13,   0,   0, 0x00 },
+    {   490, 0x0035,  11,  14,  14,   1,  13,   0,   0, 0x00 },
+    {   574, 0x0036,  11,  14,  14,   1,  13,   0,   0, 0x00 },
+    {   658, 0x0037,  11,  14,  14,   1,  13,   0,   0, 0x00 },
+    {   742, 0x0038,  11,  14,  14,   1,  13,   0,   0, 0x00 },
+    {   826, 0x0039,  11,  14,  14,   1,  13,   0,   0, 0x00 },
+    {   910, 0x003D,  12,   6,   9,   2,  16,   0,   0, 0x00 },
+    {   946, 0x003F,   9,  14,  14,   1,  11,   0,   0, 0x00 }
 };
 
 // verdana_20_4bpp
@@ -30,6 +35,6 @@ touchgfx::GeneratedFont& getFont_verdana_20_4bpp();
 
 touchgfx::GeneratedFont& getFont_verdana_20_4bpp()
 {
-    static touchgfx::GeneratedFont verdana_20_4bpp(glyphs_verdana_20_4bpp, 9, 20, 20, 0, 0, 4, 1, 0, 0, unicodes_verdana_20_4bpp, kerning_verdana_20_4bpp, 63, 0, 0, 0);
+    static touchgfx::GeneratedFont verdana_20_4bpp(glyphs_verdana_20_4bpp, 14, 20, 20, 0, 0, 4, 1, 0, 0, unicodes_verdana_20_4bpp, kerning_verdana_20_4bpp, 63, 0, 0, 0);
     return verdana_20_4bpp;
 }

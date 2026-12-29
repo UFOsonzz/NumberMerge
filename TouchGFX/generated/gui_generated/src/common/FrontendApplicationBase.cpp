@@ -11,6 +11,16 @@
 #include <platform/driver/lcd/LCD16bpp.hpp>
 #include <gui/startgame_screen/StartGameView.hpp>
 #include <gui/startgame_screen/StartGamePresenter.hpp>
+#include <gui/howtoplay_screen/HowToPlayView.hpp>
+#include <gui/howtoplay_screen/HowToPlayPresenter.hpp>
+#include <gui/gamescreen_screen/GameScreenView.hpp>
+#include <gui/gamescreen_screen/GameScreenPresenter.hpp>
+#include <gui/confirm_screen/ConfirmView.hpp>
+#include <gui/confirm_screen/ConfirmPresenter.hpp>
+#include <gui/restart_screen/RestartView.hpp>
+#include <gui/restart_screen/RestartPresenter.hpp>
+#include <gui/rankingscreen_screen/RankingScreenView.hpp>
+#include <gui/rankingscreen_screen/RankingScreenPresenter.hpp>
 
 using namespace touchgfx;
 
@@ -42,4 +52,69 @@ void FrontendApplicationBase::gotoStartGameScreenNoTransition()
 void FrontendApplicationBase::gotoStartGameScreenNoTransitionImpl()
 {
     touchgfx::makeTransition<StartGameView, StartGamePresenter, touchgfx::NoTransition, Model >(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+}
+
+// HowToPlay
+
+void FrontendApplicationBase::gotoHowToPlayScreenNoTransition()
+{
+    transitionCallback = touchgfx::Callback<FrontendApplicationBase>(this, &FrontendApplicationBase::gotoHowToPlayScreenNoTransitionImpl);
+    pendingScreenTransitionCallback = &transitionCallback;
+}
+
+void FrontendApplicationBase::gotoHowToPlayScreenNoTransitionImpl()
+{
+    touchgfx::makeTransition<HowToPlayView, HowToPlayPresenter, touchgfx::NoTransition, Model >(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+}
+
+// GameScreen
+
+void FrontendApplicationBase::gotoGameScreenScreenNoTransition()
+{
+    transitionCallback = touchgfx::Callback<FrontendApplicationBase>(this, &FrontendApplicationBase::gotoGameScreenScreenNoTransitionImpl);
+    pendingScreenTransitionCallback = &transitionCallback;
+}
+
+void FrontendApplicationBase::gotoGameScreenScreenNoTransitionImpl()
+{
+    touchgfx::makeTransition<GameScreenView, GameScreenPresenter, touchgfx::NoTransition, Model >(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+}
+
+// Confirm
+
+void FrontendApplicationBase::gotoConfirmScreenNoTransition()
+{
+    transitionCallback = touchgfx::Callback<FrontendApplicationBase>(this, &FrontendApplicationBase::gotoConfirmScreenNoTransitionImpl);
+    pendingScreenTransitionCallback = &transitionCallback;
+}
+
+void FrontendApplicationBase::gotoConfirmScreenNoTransitionImpl()
+{
+    touchgfx::makeTransition<ConfirmView, ConfirmPresenter, touchgfx::NoTransition, Model >(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+}
+
+// Restart
+
+void FrontendApplicationBase::gotoRestartScreenNoTransition()
+{
+    transitionCallback = touchgfx::Callback<FrontendApplicationBase>(this, &FrontendApplicationBase::gotoRestartScreenNoTransitionImpl);
+    pendingScreenTransitionCallback = &transitionCallback;
+}
+
+void FrontendApplicationBase::gotoRestartScreenNoTransitionImpl()
+{
+    touchgfx::makeTransition<RestartView, RestartPresenter, touchgfx::NoTransition, Model >(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+}
+
+// RankingScreen
+
+void FrontendApplicationBase::gotoRankingScreenScreenNoTransition()
+{
+    transitionCallback = touchgfx::Callback<FrontendApplicationBase>(this, &FrontendApplicationBase::gotoRankingScreenScreenNoTransitionImpl);
+    pendingScreenTransitionCallback = &transitionCallback;
+}
+
+void FrontendApplicationBase::gotoRankingScreenScreenNoTransitionImpl()
+{
+    touchgfx::makeTransition<RankingScreenView, RankingScreenPresenter, touchgfx::NoTransition, Model >(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
 }

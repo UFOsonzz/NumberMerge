@@ -6,33 +6,1808 @@
         "Components": [
           {
             "Type": "Box",
-            "Name": "box1",
+            "Name": "background",
+            "X": 0,
+            "Y": 0,
             "Width": 240,
             "Height": 320,
             "Color": {
-              "Red": 20,
-              "Green": 2,
-              "Blue": 2
+              "Red": 17,
+              "Green": 29,
+              "Blue": 47
             }
           },
           {
             "Type": "TextArea",
             "Name": "titleText",
-            "X": 36,
-            "Y": 97,
-            "Width": 168,
-            "Height": 20,
-            "TextId": "__SingleUse_JDOU",
+            "X": 4,
+            "Y": 22,
+            "Width": 232,
+            "Height": 32,
+            "TextId": "TITLE",
             "TextRotation": "0",
             "Color": {
-              "Red": 247,
-              "Green": 237,
-              "Blue": 237
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "subtitleText",
+            "X": 8,
+            "Y": 59,
+            "Width": 224,
+            "Height": 22,
+            "TextId": "SUBTITLE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 169,
+              "Green": 190,
+              "Blue": 208
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "previewBox0",
+            "X": 30,
+            "Y": 92,
+            "Width": 42,
+            "Height": 42,
+            "Color": {
+              "Red": 30,
+              "Green": 111,
+              "Blue": 119
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "previewValue0",
+            "X": 30,
+            "Y": 103,
+            "Width": 42,
+            "Height": 25,
+            "TextId": "PREVIEW_0",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "previewBox1",
+            "X": 76,
+            "Y": 92,
+            "Width": 42,
+            "Height": 42,
+            "Color": {
+              "Red": 46,
+              "Green": 102,
+              "Blue": 151
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "previewValue1",
+            "X": 76,
+            "Y": 103,
+            "Width": 42,
+            "Height": 25,
+            "TextId": "PREVIEW_1",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "previewBox2",
+            "X": 122,
+            "Y": 92,
+            "Width": 42,
+            "Height": 42,
+            "Color": {
+              "Red": 111,
+              "Green": 86,
+              "Blue": 162
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "previewValue2",
+            "X": 122,
+            "Y": 103,
+            "Width": 42,
+            "Height": 25,
+            "TextId": "PREVIEW_2",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "previewBox3",
+            "X": 168,
+            "Y": 92,
+            "Width": 42,
+            "Height": 42,
+            "Color": {
+              "Red": 166,
+              "Green": 91,
+              "Blue": 115
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "previewValue3",
+            "X": 168,
+            "Y": 103,
+            "Width": 42,
+            "Height": 25,
+            "TextId": "PREVIEW_3",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            }
+          },
+          {
+            "Type": "ButtonWithLabel",
+            "Name": "playButton",
+            "X": 25,
+            "Y": 154,
+            "Width": 190,
+            "Height": 42,
+            "Pressed": "buttons/primary_190x42_pressed.png",
+            "Released": "buttons/primary_190x42_released.png",
+            "TextId": "PLAY",
+            "PressedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
             },
-            "AutoSize": true
+            "ReleasedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "TextRotation": "0"
+          },
+          {
+            "Type": "ButtonWithLabel",
+            "Name": "helpButton",
+            "X": 25,
+            "Y": 207,
+            "Width": 190,
+            "Height": 42,
+            "Pressed": "buttons/secondary_190x42_pressed.png",
+            "Released": "buttons/secondary_190x42_released.png",
+            "TextId": "HELP",
+            "PressedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "ReleasedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "TextRotation": "0"
+          },
+          {
+            "Type": "ButtonWithLabel",
+            "Name": "rankingButton",
+            "X": 25,
+            "Y": 260,
+            "Width": 190,
+            "Height": 42,
+            "Pressed": "buttons/secondary_190x42_pressed.png",
+            "Released": "buttons/secondary_190x42_released.png",
+            "TextId": "RANKING",
+            "PressedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "ReleasedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "TextRotation": "0"
           }
         ],
-        "Interactions": []
+        "Interactions": [
+          {
+            "InteractionName": "Play",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "playButton"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "GameScreen"
+            }
+          },
+          {
+            "InteractionName": "Help",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "helpButton"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "HowToPlay"
+            }
+          },
+          {
+            "InteractionName": "Ranking",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "rankingButton"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "RankingScreen"
+            }
+          }
+        ]
+      },
+      {
+        "Name": "HowToPlay",
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "background",
+            "X": 0,
+            "Y": 0,
+            "Width": 240,
+            "Height": 320,
+            "Color": {
+              "Red": 17,
+              "Green": 29,
+              "Blue": 47
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "heading",
+            "X": 4,
+            "Y": 21,
+            "Width": 232,
+            "Height": 32,
+            "TextId": "HELP_TITLE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "line1",
+            "X": 12,
+            "Y": 70,
+            "Width": 216,
+            "Height": 23,
+            "TextId": "HELP_1",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "line2",
+            "X": 12,
+            "Y": 94,
+            "Width": 216,
+            "Height": 23,
+            "TextId": "HELP_2",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "examplePanel",
+            "X": 34,
+            "Y": 132,
+            "Width": 172,
+            "Height": 49,
+            "Color": {
+              "Red": 29,
+              "Green": 46,
+              "Blue": 66
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "example",
+            "X": 34,
+            "Y": 144,
+            "Width": 172,
+            "Height": 30,
+            "TextId": "EXAMPLE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "line3",
+            "X": 8,
+            "Y": 194,
+            "Width": 224,
+            "Height": 24,
+            "TextId": "HELP_3",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "line4",
+            "X": 8,
+            "Y": 219,
+            "Width": 224,
+            "Height": 24,
+            "TextId": "HELP_4",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "line5",
+            "X": 8,
+            "Y": 244,
+            "Width": 224,
+            "Height": 20,
+            "TextId": "HELP_5",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 169,
+              "Green": 190,
+              "Blue": 208
+            }
+          },
+          {
+            "Type": "ButtonWithLabel",
+            "Name": "backButton",
+            "X": 25,
+            "Y": 277,
+            "Width": 190,
+            "Height": 35,
+            "Pressed": "buttons/secondary_190x35_pressed.png",
+            "Released": "buttons/secondary_190x35_released.png",
+            "TextId": "BACK",
+            "PressedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "ReleasedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "TextRotation": "0"
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "Back",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "backButton"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "StartGame"
+            }
+          }
+        ]
+      },
+      {
+        "Name": "GameScreen",
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "background",
+            "X": 0,
+            "Y": 0,
+            "Width": 240,
+            "Height": 320,
+            "Color": {
+              "Red": 17,
+              "Green": 29,
+              "Blue": 47
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "scorePanel",
+            "X": 12,
+            "Y": 5,
+            "Width": 106,
+            "Height": 43,
+            "Color": {
+              "Red": 29,
+              "Green": 46,
+              "Blue": 66
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "bestPanel",
+            "X": 122,
+            "Y": 5,
+            "Width": 106,
+            "Height": 43,
+            "Color": {
+              "Red": 29,
+              "Green": 46,
+              "Blue": 66
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "scoreLabel",
+            "X": 12,
+            "Y": 7,
+            "Width": 106,
+            "Height": 16,
+            "TextId": "SCORE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 169,
+              "Green": 190,
+              "Blue": 208
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "bestLabel",
+            "X": 122,
+            "Y": 7,
+            "Width": 106,
+            "Height": 16,
+            "TextId": "BEST",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 169,
+              "Green": 190,
+              "Blue": 208
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "scoreText",
+            "X": 12,
+            "Y": 21,
+            "Width": 106,
+            "Height": 25,
+            "TextId": "DYNAMIC_SCORE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "bestText",
+            "X": 122,
+            "Y": 21,
+            "Width": 106,
+            "Height": 25,
+            "TextId": "DYNAMIC_SCORE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "boardPanel",
+            "X": 8,
+            "Y": 53,
+            "Width": 224,
+            "Height": 224,
+            "Color": {
+              "Red": 29,
+              "Green": 46,
+              "Blue": 66
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "tileBox00",
+            "X": 14,
+            "Y": 59,
+            "Width": 50,
+            "Height": 50,
+            "Color": {
+              "Red": 37,
+              "Green": 55,
+              "Blue": 76
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileText00",
+            "X": 14,
+            "Y": 75,
+            "Width": 50,
+            "Height": 20,
+            "TextId": "DYNAMIC_TILE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "tileBox01",
+            "X": 68,
+            "Y": 59,
+            "Width": 50,
+            "Height": 50,
+            "Color": {
+              "Red": 37,
+              "Green": 55,
+              "Blue": 76
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileText01",
+            "X": 68,
+            "Y": 75,
+            "Width": 50,
+            "Height": 20,
+            "TextId": "DYNAMIC_TILE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "tileBox02",
+            "X": 122,
+            "Y": 59,
+            "Width": 50,
+            "Height": 50,
+            "Color": {
+              "Red": 37,
+              "Green": 55,
+              "Blue": 76
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileText02",
+            "X": 122,
+            "Y": 75,
+            "Width": 50,
+            "Height": 20,
+            "TextId": "DYNAMIC_TILE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "tileBox03",
+            "X": 176,
+            "Y": 59,
+            "Width": 50,
+            "Height": 50,
+            "Color": {
+              "Red": 37,
+              "Green": 55,
+              "Blue": 76
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileText03",
+            "X": 176,
+            "Y": 75,
+            "Width": 50,
+            "Height": 20,
+            "TextId": "DYNAMIC_TILE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "tileBox10",
+            "X": 14,
+            "Y": 113,
+            "Width": 50,
+            "Height": 50,
+            "Color": {
+              "Red": 37,
+              "Green": 55,
+              "Blue": 76
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileText10",
+            "X": 14,
+            "Y": 129,
+            "Width": 50,
+            "Height": 20,
+            "TextId": "DYNAMIC_TILE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "tileBox11",
+            "X": 68,
+            "Y": 113,
+            "Width": 50,
+            "Height": 50,
+            "Color": {
+              "Red": 37,
+              "Green": 55,
+              "Blue": 76
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileText11",
+            "X": 68,
+            "Y": 129,
+            "Width": 50,
+            "Height": 20,
+            "TextId": "DYNAMIC_TILE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "tileBox12",
+            "X": 122,
+            "Y": 113,
+            "Width": 50,
+            "Height": 50,
+            "Color": {
+              "Red": 37,
+              "Green": 55,
+              "Blue": 76
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileText12",
+            "X": 122,
+            "Y": 129,
+            "Width": 50,
+            "Height": 20,
+            "TextId": "DYNAMIC_TILE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "tileBox13",
+            "X": 176,
+            "Y": 113,
+            "Width": 50,
+            "Height": 50,
+            "Color": {
+              "Red": 37,
+              "Green": 55,
+              "Blue": 76
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileText13",
+            "X": 176,
+            "Y": 129,
+            "Width": 50,
+            "Height": 20,
+            "TextId": "DYNAMIC_TILE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "tileBox20",
+            "X": 14,
+            "Y": 167,
+            "Width": 50,
+            "Height": 50,
+            "Color": {
+              "Red": 37,
+              "Green": 55,
+              "Blue": 76
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileText20",
+            "X": 14,
+            "Y": 183,
+            "Width": 50,
+            "Height": 20,
+            "TextId": "DYNAMIC_TILE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "tileBox21",
+            "X": 68,
+            "Y": 167,
+            "Width": 50,
+            "Height": 50,
+            "Color": {
+              "Red": 37,
+              "Green": 55,
+              "Blue": 76
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileText21",
+            "X": 68,
+            "Y": 183,
+            "Width": 50,
+            "Height": 20,
+            "TextId": "DYNAMIC_TILE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "tileBox22",
+            "X": 122,
+            "Y": 167,
+            "Width": 50,
+            "Height": 50,
+            "Color": {
+              "Red": 37,
+              "Green": 55,
+              "Blue": 76
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileText22",
+            "X": 122,
+            "Y": 183,
+            "Width": 50,
+            "Height": 20,
+            "TextId": "DYNAMIC_TILE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "tileBox23",
+            "X": 176,
+            "Y": 167,
+            "Width": 50,
+            "Height": 50,
+            "Color": {
+              "Red": 37,
+              "Green": 55,
+              "Blue": 76
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileText23",
+            "X": 176,
+            "Y": 183,
+            "Width": 50,
+            "Height": 20,
+            "TextId": "DYNAMIC_TILE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "tileBox30",
+            "X": 14,
+            "Y": 221,
+            "Width": 50,
+            "Height": 50,
+            "Color": {
+              "Red": 37,
+              "Green": 55,
+              "Blue": 76
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileText30",
+            "X": 14,
+            "Y": 237,
+            "Width": 50,
+            "Height": 20,
+            "TextId": "DYNAMIC_TILE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "tileBox31",
+            "X": 68,
+            "Y": 221,
+            "Width": 50,
+            "Height": 50,
+            "Color": {
+              "Red": 37,
+              "Green": 55,
+              "Blue": 76
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileText31",
+            "X": 68,
+            "Y": 237,
+            "Width": 50,
+            "Height": 20,
+            "TextId": "DYNAMIC_TILE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "tileBox32",
+            "X": 122,
+            "Y": 221,
+            "Width": 50,
+            "Height": 50,
+            "Color": {
+              "Red": 37,
+              "Green": 55,
+              "Blue": 76
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileText32",
+            "X": 122,
+            "Y": 237,
+            "Width": 50,
+            "Height": 20,
+            "TextId": "DYNAMIC_TILE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "tileBox33",
+            "X": 176,
+            "Y": 221,
+            "Width": 50,
+            "Height": 50,
+            "Color": {
+              "Red": 37,
+              "Green": 55,
+              "Blue": 76
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "tileText33",
+            "X": 176,
+            "Y": 237,
+            "Width": 50,
+            "Height": 20,
+            "TextId": "DYNAMIC_TILE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "ButtonWithLabel",
+            "Name": "undoButton",
+            "X": 12,
+            "Y": 282,
+            "Width": 106,
+            "Height": 32,
+            "Pressed": "buttons/secondary_106x32_pressed.png",
+            "Released": "buttons/secondary_106x32_released.png",
+            "TextId": "EMPTY_LABEL",
+            "PressedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "ReleasedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "TextRotation": "0"
+          },
+          {
+            "Type": "TextArea",
+            "Name": "undoText",
+            "X": 12,
+            "Y": 290,
+            "Width": 106,
+            "Height": 22,
+            "TextId": "DYNAMIC_UNDO",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "ButtonWithLabel",
+            "Name": "exitButton",
+            "X": 122,
+            "Y": 282,
+            "Width": 106,
+            "Height": 32,
+            "Pressed": "buttons/danger_106x32_pressed.png",
+            "Released": "buttons/danger_106x32_released.png",
+            "TextId": "EXIT",
+            "PressedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "ReleasedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "TextRotation": "0"
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "Undo",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "undoButton"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "undoPressed"
+            }
+          },
+          {
+            "InteractionName": "Exit",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "exitButton"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "Confirm"
+            }
+          }
+        ]
+      },
+      {
+        "Name": "Confirm",
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "background",
+            "X": 0,
+            "Y": 0,
+            "Width": 240,
+            "Height": 320,
+            "Color": {
+              "Red": 17,
+              "Green": 29,
+              "Blue": 47
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "heading",
+            "X": 10,
+            "Y": 66,
+            "Width": 220,
+            "Height": 35,
+            "TextId": "END_QUESTION",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "line1",
+            "X": 8,
+            "Y": 115,
+            "Width": 224,
+            "Height": 25,
+            "TextId": "CONFIRM_1",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "line2",
+            "X": 8,
+            "Y": 139,
+            "Width": 224,
+            "Height": 25,
+            "TextId": "CONFIRM_2",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            }
+          },
+          {
+            "Type": "ButtonWithLabel",
+            "Name": "yesButton",
+            "X": 14,
+            "Y": 204,
+            "Width": 104,
+            "Height": 42,
+            "Pressed": "buttons/danger_104x42_pressed.png",
+            "Released": "buttons/danger_104x42_released.png",
+            "TextId": "YES",
+            "PressedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "ReleasedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "TextRotation": "0"
+          },
+          {
+            "Type": "ButtonWithLabel",
+            "Name": "noButton",
+            "X": 122,
+            "Y": 204,
+            "Width": 104,
+            "Height": 42,
+            "Pressed": "buttons/primary_104x42_pressed.png",
+            "Released": "buttons/primary_104x42_released.png",
+            "TextId": "NO",
+            "PressedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "ReleasedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "TextRotation": "0"
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "EndRun",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "yesButton"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "Restart"
+            }
+          },
+          {
+            "InteractionName": "Resume",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "noButton"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "GameScreen"
+            }
+          }
+        ]
+      },
+      {
+        "Name": "Restart",
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "background",
+            "X": 0,
+            "Y": 0,
+            "Width": 240,
+            "Height": 320,
+            "Color": {
+              "Red": 17,
+              "Green": 29,
+              "Blue": 47
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "heading",
+            "X": 4,
+            "Y": 32,
+            "Width": 232,
+            "Height": 36,
+            "TextId": "RESULT",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "resultPanel",
+            "X": 18,
+            "Y": 83,
+            "Width": 204,
+            "Height": 112,
+            "Color": {
+              "Red": 29,
+              "Green": 46,
+              "Blue": 66
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "scoreLabel",
+            "X": 20,
+            "Y": 92,
+            "Width": 200,
+            "Height": 20,
+            "TextId": "FINAL_SCORE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 169,
+              "Green": 190,
+              "Blue": 208
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "scoreText",
+            "X": 20,
+            "Y": 113,
+            "Width": 200,
+            "Height": 32,
+            "TextId": "DYNAMIC_SCORE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "bestLabel",
+            "X": 20,
+            "Y": 149,
+            "Width": 200,
+            "Height": 20,
+            "TextId": "BEST",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 169,
+              "Green": 190,
+              "Blue": 208
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "bestText",
+            "X": 20,
+            "Y": 166,
+            "Width": 200,
+            "Height": 24,
+            "TextId": "DYNAMIC_SCORE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "ButtonWithLabel",
+            "Name": "retryButton",
+            "X": 25,
+            "Y": 216,
+            "Width": 190,
+            "Height": 42,
+            "Pressed": "buttons/primary_190x42_pressed.png",
+            "Released": "buttons/primary_190x42_released.png",
+            "TextId": "RETRY",
+            "PressedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "ReleasedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "TextRotation": "0"
+          },
+          {
+            "Type": "ButtonWithLabel",
+            "Name": "menuButton",
+            "X": 25,
+            "Y": 270,
+            "Width": 190,
+            "Height": 36,
+            "Pressed": "buttons/secondary_190x36_pressed.png",
+            "Released": "buttons/secondary_190x36_released.png",
+            "TextId": "MENU",
+            "PressedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "ReleasedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "TextRotation": "0"
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "Retry",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "retryButton"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "GameScreen"
+            }
+          },
+          {
+            "InteractionName": "Menu",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "menuButton"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "StartGame"
+            }
+          }
+        ]
+      },
+      {
+        "Name": "RankingScreen",
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "background",
+            "X": 0,
+            "Y": 0,
+            "Width": 240,
+            "Height": 320,
+            "Color": {
+              "Red": 17,
+              "Green": 29,
+              "Blue": 47
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "heading",
+            "X": 6,
+            "Y": 21,
+            "Width": 228,
+            "Height": 36,
+            "TextId": "TOP_TITLE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "rankPanel0",
+            "X": 18,
+            "Y": 69,
+            "Width": 204,
+            "Height": 34,
+            "Color": {
+              "Red": 29,
+              "Green": 46,
+              "Blue": 66
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "rankLabel0",
+            "X": 24,
+            "Y": 75,
+            "Width": 40,
+            "Height": 22,
+            "TextId": "RANK_LABEL_0",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 169,
+              "Green": 190,
+              "Blue": 208
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "rankText0",
+            "X": 72,
+            "Y": 74,
+            "Width": 140,
+            "Height": 25,
+            "TextId": "DYNAMIC_SCORE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "rankPanel1",
+            "X": 18,
+            "Y": 108,
+            "Width": 204,
+            "Height": 34,
+            "Color": {
+              "Red": 29,
+              "Green": 46,
+              "Blue": 66
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "rankLabel1",
+            "X": 24,
+            "Y": 114,
+            "Width": 40,
+            "Height": 22,
+            "TextId": "RANK_LABEL_1",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 169,
+              "Green": 190,
+              "Blue": 208
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "rankText1",
+            "X": 72,
+            "Y": 113,
+            "Width": 140,
+            "Height": 25,
+            "TextId": "DYNAMIC_SCORE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "rankPanel2",
+            "X": 18,
+            "Y": 147,
+            "Width": 204,
+            "Height": 34,
+            "Color": {
+              "Red": 29,
+              "Green": 46,
+              "Blue": 66
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "rankLabel2",
+            "X": 24,
+            "Y": 153,
+            "Width": 40,
+            "Height": 22,
+            "TextId": "RANK_LABEL_2",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 169,
+              "Green": 190,
+              "Blue": 208
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "rankText2",
+            "X": 72,
+            "Y": 152,
+            "Width": 140,
+            "Height": 25,
+            "TextId": "DYNAMIC_SCORE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "rankPanel3",
+            "X": 18,
+            "Y": 186,
+            "Width": 204,
+            "Height": 34,
+            "Color": {
+              "Red": 29,
+              "Green": 46,
+              "Blue": 66
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "rankLabel3",
+            "X": 24,
+            "Y": 192,
+            "Width": 40,
+            "Height": 22,
+            "TextId": "RANK_LABEL_3",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 169,
+              "Green": 190,
+              "Blue": 208
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "rankText3",
+            "X": 72,
+            "Y": 191,
+            "Width": 140,
+            "Height": 25,
+            "TextId": "DYNAMIC_SCORE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "rankPanel4",
+            "X": 18,
+            "Y": 225,
+            "Width": 204,
+            "Height": 34,
+            "Color": {
+              "Red": 29,
+              "Green": 46,
+              "Blue": 66
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "rankLabel4",
+            "X": 24,
+            "Y": 231,
+            "Width": 40,
+            "Height": 22,
+            "TextId": "RANK_LABEL_4",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 169,
+              "Green": 190,
+              "Blue": 208
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "rankText4",
+            "X": 72,
+            "Y": 230,
+            "Width": 140,
+            "Height": 25,
+            "TextId": "DYNAMIC_SCORE",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "Wildcard1": {
+              "TextId": "INITIAL_ZERO",
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "ButtonWithLabel",
+            "Name": "backButton",
+            "X": 25,
+            "Y": 276,
+            "Width": 190,
+            "Height": 36,
+            "Pressed": "buttons/secondary_190x36_pressed.png",
+            "Released": "buttons/secondary_190x36_released.png",
+            "TextId": "BACK",
+            "PressedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "ReleasedColor": {
+              "Red": 239,
+              "Green": 246,
+              "Blue": 248
+            },
+            "TextRotation": "0"
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "Back",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "backButton"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "StartGame"
+            }
+          }
+        ]
       }
     ],
     "CustomContainerDefinitions": [],

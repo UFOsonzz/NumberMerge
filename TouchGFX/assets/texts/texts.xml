@@ -1,19 +1,139 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <TextDatabase xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="texts.xsd" Version="4.27.0">
   <Languages>
     <Language Id="GB" />
   </Languages>
   <Texts>
-    <TextGroup Id="Group1" />
-    <TextGroup Id="Unsorted">
-      <Text Id="__SingleUse_JDOU" Alignment="Left" TypographyId="Default">
+    <TextGroup Id="NumberMerge">
+      <Text Id="TITLE" Alignment="Center" TypographyId="Title">
         <Translation Language="GB">NUMBER MERGE</Translation>
+      </Text>
+      <Text Id="SUBTITLE" Alignment="Center" TypographyId="Small">
+        <Translation Language="GB">SLIDE. MATCH. GROW.</Translation>
+      </Text>
+      <Text Id="PREVIEW_0" Alignment="Center" TypographyId="Score">
+        <Translation Language="GB">2</Translation>
+      </Text>
+      <Text Id="PREVIEW_1" Alignment="Center" TypographyId="Score">
+        <Translation Language="GB">4</Translation>
+      </Text>
+      <Text Id="PREVIEW_2" Alignment="Center" TypographyId="Score">
+        <Translation Language="GB">8</Translation>
+      </Text>
+      <Text Id="PREVIEW_3" Alignment="Center" TypographyId="Score">
+        <Translation Language="GB">16</Translation>
+      </Text>
+      <Text Id="PLAY" Alignment="Center" TypographyId="Button">
+        <Translation Language="GB">PLAY</Translation>
+      </Text>
+      <Text Id="HELP" Alignment="Center" TypographyId="Button">
+        <Translation Language="GB">HOW TO PLAY</Translation>
+      </Text>
+      <Text Id="RANKING" Alignment="Center" TypographyId="Button">
+        <Translation Language="GB">TOP SCORES</Translation>
+      </Text>
+      <Text Id="SCORE" Alignment="Center" TypographyId="Small">
+        <Translation Language="GB">SCORE</Translation>
+      </Text>
+      <Text Id="BEST" Alignment="Center" TypographyId="Small">
+        <Translation Language="GB">BEST</Translation>
+      </Text>
+      <Text Id="DYNAMIC_SCORE" Alignment="Center" TypographyId="Score">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="INITIAL_ZERO" Alignment="Center" TypographyId="Body">
+        <Translation Language="GB">0</Translation>
+      </Text>
+      <Text Id="DYNAMIC_TILE" Alignment="Center" TypographyId="Tile">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="EMPTY_LABEL" Alignment="Center" TypographyId="Button">
+        <Translation Language="GB"> </Translation>
+      </Text>
+      <Text Id="DYNAMIC_UNDO" Alignment="Center" TypographyId="Button">
+        <Translation Language="GB">UNDO &lt;value&gt;</Translation>
+      </Text>
+      <Text Id="EXIT" Alignment="Center" TypographyId="Button">
+        <Translation Language="GB">EXIT</Translation>
+      </Text>
+      <Text Id="HELP_TITLE" Alignment="Center" TypographyId="Title">
+        <Translation Language="GB">HOW TO PLAY</Translation>
+      </Text>
+      <Text Id="HELP_1" Alignment="Center" TypographyId="Body">
+        <Translation Language="GB">Move the joystick</Translation>
+      </Text>
+      <Text Id="HELP_2" Alignment="Center" TypographyId="Body">
+        <Translation Language="GB">to slide every tile.</Translation>
+      </Text>
+      <Text Id="EXAMPLE" Alignment="Center" TypographyId="Score">
+        <Translation Language="GB">2 + 2 = 4</Translation>
+      </Text>
+      <Text Id="HELP_3" Alignment="Center" TypographyId="Body">
+        <Translation Language="GB">Equal tiles merge.</Translation>
+      </Text>
+      <Text Id="HELP_4" Alignment="Center" TypographyId="Body">
+        <Translation Language="GB">Try to reach 2048.</Translation>
+      </Text>
+      <Text Id="HELP_5" Alignment="Center" TypographyId="Small">
+        <Translation Language="GB">Simulator: W A S D</Translation>
+      </Text>
+      <Text Id="BACK" Alignment="Center" TypographyId="Button">
+        <Translation Language="GB">BACK</Translation>
+      </Text>
+      <Text Id="END_QUESTION" Alignment="Center" TypographyId="Title">
+        <Translation Language="GB">END THIS RUN?</Translation>
+      </Text>
+      <Text Id="CONFIRM_1" Alignment="Center" TypographyId="Body">
+        <Translation Language="GB">Your score will be</Translation>
+      </Text>
+      <Text Id="CONFIRM_2" Alignment="Center" TypographyId="Body">
+        <Translation Language="GB">recorded.</Translation>
+      </Text>
+      <Text Id="YES" Alignment="Center" TypographyId="Button">
+        <Translation Language="GB">END</Translation>
+      </Text>
+      <Text Id="NO" Alignment="Center" TypographyId="Button">
+        <Translation Language="GB">RESUME</Translation>
+      </Text>
+      <Text Id="RESULT" Alignment="Center" TypographyId="Title">
+        <Translation Language="GB">RUN COMPLETE</Translation>
+      </Text>
+      <Text Id="FINAL_SCORE" Alignment="Center" TypographyId="Small">
+        <Translation Language="GB">FINAL SCORE</Translation>
+      </Text>
+      <Text Id="RETRY" Alignment="Center" TypographyId="Button">
+        <Translation Language="GB">PLAY AGAIN</Translation>
+      </Text>
+      <Text Id="MENU" Alignment="Center" TypographyId="Button">
+        <Translation Language="GB">MENU</Translation>
+      </Text>
+      <Text Id="TOP_TITLE" Alignment="Center" TypographyId="Title">
+        <Translation Language="GB">TOP SCORES</Translation>
+      </Text>
+      <Text Id="RANK_LABEL_0" Alignment="Center" TypographyId="Body">
+        <Translation Language="GB">1</Translation>
+      </Text>
+      <Text Id="RANK_LABEL_1" Alignment="Center" TypographyId="Body">
+        <Translation Language="GB">2</Translation>
+      </Text>
+      <Text Id="RANK_LABEL_2" Alignment="Center" TypographyId="Body">
+        <Translation Language="GB">3</Translation>
+      </Text>
+      <Text Id="RANK_LABEL_3" Alignment="Center" TypographyId="Body">
+        <Translation Language="GB">4</Translation>
+      </Text>
+      <Text Id="RANK_LABEL_4" Alignment="Center" TypographyId="Body">
+        <Translation Language="GB">5</Translation>
       </Text>
     </TextGroup>
   </Texts>
   <Typographies>
-    <Typography Id="Default" Font="verdana.ttf" Size="20" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
-    <Typography Id="Large" Font="verdana.ttf" Size="40" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
-    <Typography Id="Small" Font="verdana.ttf" Size="10" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
+    <Typography Id="Default" Font="verdana.ttf" Size="20" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacterRanges="0-9" />
+    <Typography Id="Title" Font="verdana.ttf" Size="25" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacterRanges="0-9" />
+    <Typography Id="Body" Font="verdana.ttf" Size="16" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacterRanges="0-9" />
+    <Typography Id="Small" Font="verdana.ttf" Size="12" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacterRanges="0-9" />
+    <Typography Id="Score" Font="verdana.ttf" Size="20" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacterRanges="0-9" />
+    <Typography Id="Tile" Font="verdana.ttf" Size="13" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacterRanges="0-9" />
+    <Typography Id="Button" Font="verdana.ttf" Size="15" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacterRanges="0-9" />
   </Typographies>
 </TextDatabase>

@@ -24,6 +24,22 @@
     <ClCompile Include="..\..\gui\src\startgame_screen\StartGamePresenter.cpp" />
     <ClCompile Include="..\..\gui\src\startgame_screen\StartGameView.cpp" />
     <ClCompile Include="..\..\generated\gui_generated\src\startgame_screen\StartGameViewBase.cpp" />
+    <ClCompile Include="..\..\gui\src\confirm_screen\ConfirmPresenter.cpp" />
+    <ClCompile Include="..\..\gui\src\confirm_screen\ConfirmView.cpp" />
+    <ClCompile Include="..\..\generated\gui_generated\src\confirm_screen\ConfirmViewBase.cpp" />
+    <ClCompile Include="..\..\gui\src\game\GameLogic.cpp" />
+    <ClCompile Include="..\..\gui\src\gamescreen_screen\GameScreenPresenter.cpp" />
+    <ClCompile Include="..\..\gui\src\gamescreen_screen\GameScreenView.cpp" />
+    <ClCompile Include="..\..\generated\gui_generated\src\gamescreen_screen\GameScreenViewBase.cpp" />
+    <ClCompile Include="..\..\gui\src\howtoplay_screen\HowToPlayPresenter.cpp" />
+    <ClCompile Include="..\..\gui\src\howtoplay_screen\HowToPlayView.cpp" />
+    <ClCompile Include="..\..\generated\gui_generated\src\howtoplay_screen\HowToPlayViewBase.cpp" />
+    <ClCompile Include="..\..\gui\src\rankingscreen_screen\RankingScreenPresenter.cpp" />
+    <ClCompile Include="..\..\gui\src\rankingscreen_screen\RankingScreenView.cpp" />
+    <ClCompile Include="..\..\generated\gui_generated\src\rankingscreen_screen\RankingScreenViewBase.cpp" />
+    <ClCompile Include="..\..\gui\src\restart_screen\RestartPresenter.cpp" />
+    <ClCompile Include="..\..\gui\src\restart_screen\RestartView.cpp" />
+    <ClCompile Include="..\..\generated\gui_generated\src\restart_screen\RestartViewBase.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="$(ApplicationRoot)\assets\texts\texts.xml" />
@@ -177,6 +193,23 @@
     <ClInclude Include="..\..\gui\include\gui\startgame_screen\StartGamePresenter.hpp" />
     <ClInclude Include="..\..\gui\include\gui\startgame_screen\StartGameView.hpp" />
     <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\startgame_screen\StartGameViewBase.hpp" />
+    <ClInclude Include="..\..\gui\include\gui\confirm_screen\ConfirmPresenter.hpp" />
+    <ClInclude Include="..\..\gui\include\gui\confirm_screen\ConfirmView.hpp" />
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\confirm_screen\ConfirmViewBase.hpp" />
+    <ClInclude Include="..\..\gui\include\gui\game\GameLogic.hpp" />
+    <ClInclude Include="..\..\gui\include\gui\gamescreen_screen\GameScreenPresenter.hpp" />
+    <ClInclude Include="..\..\gui\include\gui\gamescreen_screen\GameScreenView.hpp" />
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\gamescreen_screen\GameScreenViewBase.hpp" />
+    <ClInclude Include="..\..\gui\include\gui\howtoplay_screen\HowToPlayPresenter.hpp" />
+    <ClInclude Include="..\..\gui\include\gui\howtoplay_screen\HowToPlayView.hpp" />
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\howtoplay_screen\HowToPlayViewBase.hpp" />
+    <ClInclude Include="..\..\gui\include\gui\input\Joystick.hpp" />
+    <ClInclude Include="..\..\gui\include\gui\rankingscreen_screen\RankingScreenPresenter.hpp" />
+    <ClInclude Include="..\..\gui\include\gui\rankingscreen_screen\RankingScreenView.hpp" />
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\rankingscreen_screen\RankingScreenViewBase.hpp" />
+    <ClInclude Include="..\..\gui\include\gui\restart_screen\RestartPresenter.hpp" />
+    <ClInclude Include="..\..\gui\include\gui\restart_screen\RestartView.hpp" />
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\restart_screen\RestartViewBase.hpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="$(ApplicationRoot)\generated\simulator\touchgfx.rc" />

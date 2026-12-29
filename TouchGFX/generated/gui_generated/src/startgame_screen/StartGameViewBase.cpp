@@ -4,22 +4,94 @@
 #include <gui_generated/startgame_screen/StartGameViewBase.hpp>
 #include <touchgfx/Color.hpp>
 #include <texts/TextKeysAndLanguages.hpp>
+#include <images/BitmapDatabase.hpp>
 
-StartGameViewBase::StartGameViewBase()
+StartGameViewBase::StartGameViewBase() :
+    buttonCallback(this, &StartGameViewBase::buttonCallbackHandler)
 {
     __background.setPosition(0, 0, 240, 320);
     __background.setColor(touchgfx::Color::getColorFromRGB(0, 0, 0));
     add(__background);
 
-    box1.setPosition(0, 0, 240, 320);
-    box1.setColor(touchgfx::Color::getColorFromRGB(20, 2, 2));
-    add(box1);
+    background.setPosition(0, 0, 240, 320);
+    background.setColor(touchgfx::Color::getColorFromRGB(17, 29, 47));
+    add(background);
 
-    titleText.setXY(36, 97);
-    titleText.setColor(touchgfx::Color::getColorFromRGB(247, 237, 237));
+    titleText.setPosition(4, 22, 232, 32);
+    titleText.setColor(touchgfx::Color::getColorFromRGB(239, 246, 248));
     titleText.setLinespacing(0);
-    titleText.setTypedText(touchgfx::TypedText(T___SINGLEUSE_JDOU));
+    titleText.setTypedText(touchgfx::TypedText(T_TITLE));
     add(titleText);
+
+    subtitleText.setPosition(8, 59, 224, 22);
+    subtitleText.setColor(touchgfx::Color::getColorFromRGB(169, 190, 208));
+    subtitleText.setLinespacing(0);
+    subtitleText.setTypedText(touchgfx::TypedText(T_SUBTITLE));
+    add(subtitleText);
+
+    previewBox0.setPosition(30, 92, 42, 42);
+    previewBox0.setColor(touchgfx::Color::getColorFromRGB(30, 111, 119));
+    add(previewBox0);
+
+    previewValue0.setPosition(30, 103, 42, 25);
+    previewValue0.setColor(touchgfx::Color::getColorFromRGB(239, 246, 248));
+    previewValue0.setLinespacing(0);
+    previewValue0.setTypedText(touchgfx::TypedText(T_PREVIEW_0));
+    add(previewValue0);
+
+    previewBox1.setPosition(76, 92, 42, 42);
+    previewBox1.setColor(touchgfx::Color::getColorFromRGB(46, 102, 151));
+    add(previewBox1);
+
+    previewValue1.setPosition(76, 103, 42, 25);
+    previewValue1.setColor(touchgfx::Color::getColorFromRGB(239, 246, 248));
+    previewValue1.setLinespacing(0);
+    previewValue1.setTypedText(touchgfx::TypedText(T_PREVIEW_1));
+    add(previewValue1);
+
+    previewBox2.setPosition(122, 92, 42, 42);
+    previewBox2.setColor(touchgfx::Color::getColorFromRGB(111, 86, 162));
+    add(previewBox2);
+
+    previewValue2.setPosition(122, 103, 42, 25);
+    previewValue2.setColor(touchgfx::Color::getColorFromRGB(239, 246, 248));
+    previewValue2.setLinespacing(0);
+    previewValue2.setTypedText(touchgfx::TypedText(T_PREVIEW_2));
+    add(previewValue2);
+
+    previewBox3.setPosition(168, 92, 42, 42);
+    previewBox3.setColor(touchgfx::Color::getColorFromRGB(166, 91, 115));
+    add(previewBox3);
+
+    previewValue3.setPosition(168, 103, 42, 25);
+    previewValue3.setColor(touchgfx::Color::getColorFromRGB(239, 246, 248));
+    previewValue3.setLinespacing(0);
+    previewValue3.setTypedText(touchgfx::TypedText(T_PREVIEW_3));
+    add(previewValue3);
+
+    playButton.setXY(25, 154);
+    playButton.setBitmaps(touchgfx::Bitmap(BITMAP_PRIMARY_190X42_RELEASED_ID), touchgfx::Bitmap(BITMAP_PRIMARY_190X42_PRESSED_ID));
+    playButton.setLabelText(touchgfx::TypedText(T_PLAY));
+    playButton.setLabelColor(touchgfx::Color::getColorFromRGB(239, 246, 248));
+    playButton.setLabelColorPressed(touchgfx::Color::getColorFromRGB(239, 246, 248));
+    playButton.setAction(buttonCallback);
+    add(playButton);
+
+    helpButton.setXY(25, 207);
+    helpButton.setBitmaps(touchgfx::Bitmap(BITMAP_SECONDARY_190X42_RELEASED_ID), touchgfx::Bitmap(BITMAP_SECONDARY_190X42_PRESSED_ID));
+    helpButton.setLabelText(touchgfx::TypedText(T_HELP));
+    helpButton.setLabelColor(touchgfx::Color::getColorFromRGB(239, 246, 248));
+    helpButton.setLabelColorPressed(touchgfx::Color::getColorFromRGB(239, 246, 248));
+    helpButton.setAction(buttonCallback);
+    add(helpButton);
+
+    rankingButton.setXY(25, 260);
+    rankingButton.setBitmaps(touchgfx::Bitmap(BITMAP_SECONDARY_190X42_RELEASED_ID), touchgfx::Bitmap(BITMAP_SECONDARY_190X42_PRESSED_ID));
+    rankingButton.setLabelText(touchgfx::TypedText(T_RANKING));
+    rankingButton.setLabelColor(touchgfx::Color::getColorFromRGB(239, 246, 248));
+    rankingButton.setLabelColorPressed(touchgfx::Color::getColorFromRGB(239, 246, 248));
+    rankingButton.setAction(buttonCallback);
+    add(rankingButton);
 }
 
 StartGameViewBase::~StartGameViewBase()
@@ -30,4 +102,29 @@ StartGameViewBase::~StartGameViewBase()
 void StartGameViewBase::setupScreen()
 {
 
+}
+
+void StartGameViewBase::buttonCallbackHandler(const touchgfx::AbstractButton& src)
+{
+    if (&src == &playButton)
+    {
+        //Play
+        //When playButton clicked change screen to GameScreen
+        //Go to GameScreen with no screen transition
+        application().gotoGameScreenScreenNoTransition();
+    }
+    if (&src == &helpButton)
+    {
+        //Help
+        //When helpButton clicked change screen to HowToPlay
+        //Go to HowToPlay with no screen transition
+        application().gotoHowToPlayScreenNoTransition();
+    }
+    if (&src == &rankingButton)
+    {
+        //Ranking
+        //When rankingButton clicked change screen to RankingScreen
+        //Go to RankingScreen with no screen transition
+        application().gotoRankingScreenScreenNoTransition();
+    }
 }

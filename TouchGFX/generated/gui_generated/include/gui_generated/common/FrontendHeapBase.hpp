@@ -14,6 +14,16 @@
 
 #include <gui/startgame_screen/StartGameView.hpp>
 #include <gui/startgame_screen/StartGamePresenter.hpp>
+#include <gui/howtoplay_screen/HowToPlayView.hpp>
+#include <gui/howtoplay_screen/HowToPlayPresenter.hpp>
+#include <gui/gamescreen_screen/GameScreenView.hpp>
+#include <gui/gamescreen_screen/GameScreenPresenter.hpp>
+#include <gui/confirm_screen/ConfirmView.hpp>
+#include <gui/confirm_screen/ConfirmPresenter.hpp>
+#include <gui/restart_screen/RestartView.hpp>
+#include <gui/restart_screen/RestartPresenter.hpp>
+#include <gui/rankingscreen_screen/RankingScreenView.hpp>
+#include <gui/rankingscreen_screen/RankingScreenPresenter.hpp>
 
 
 /**
@@ -37,7 +47,12 @@ public:
      * @note All view types used in the application MUST be added to this list!
      */
     typedef touchgfx::meta::TypeList< StartGameView,
-            touchgfx::meta::Nil
+            touchgfx::meta::TypeList< HowToPlayView,
+            touchgfx::meta::TypeList< GameScreenView,
+            touchgfx::meta::TypeList< ConfirmView,
+            touchgfx::meta::TypeList< RestartView,
+            touchgfx::meta::TypeList< RankingScreenView,
+            touchgfx::meta::Nil > > > > >
             > GeneratedViewTypes;
 
     /**
@@ -50,7 +65,12 @@ public:
      * @note All presenter types used in the application MUST be added to this list!
      */
     typedef touchgfx::meta::TypeList< StartGamePresenter,
-            touchgfx::meta::Nil
+            touchgfx::meta::TypeList< HowToPlayPresenter,
+            touchgfx::meta::TypeList< GameScreenPresenter,
+            touchgfx::meta::TypeList< ConfirmPresenter,
+            touchgfx::meta::TypeList< RestartPresenter,
+            touchgfx::meta::TypeList< RankingScreenPresenter,
+            touchgfx::meta::Nil > > > > >
             > GeneratedPresenterTypes;
 
     /**

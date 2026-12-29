@@ -23,6 +23,21 @@ public:
     // StartGame
     void gotoStartGameScreenNoTransition();
 
+    // HowToPlay
+    void gotoHowToPlayScreenNoTransition();
+
+    // GameScreen
+    void gotoGameScreenScreenNoTransition();
+
+    // Confirm
+    void gotoConfirmScreenNoTransition();
+
+    // Restart
+    void gotoRestartScreenNoTransition();
+
+    // RankingScreen
+    void gotoRankingScreenScreenNoTransition();
+
 protected:
     touchgfx::Callback<FrontendApplicationBase> transitionCallback;
     FrontendHeap& frontendHeap;
@@ -30,6 +45,21 @@ protected:
 
     // StartGame
     void gotoStartGameScreenNoTransitionImpl();
+
+    // HowToPlay
+    void gotoHowToPlayScreenNoTransitionImpl();
+
+    // GameScreen
+    void gotoGameScreenScreenNoTransitionImpl();
+
+    // Confirm
+    void gotoConfirmScreenNoTransitionImpl();
+
+    // Restart
+    void gotoRestartScreenNoTransitionImpl();
+
+    // RankingScreen
+    void gotoRankingScreenScreenNoTransitionImpl();
 };
 
 #endif // FRONTENDAPPLICATIONBASE_HPP

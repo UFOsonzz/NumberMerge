@@ -21,3 +21,8 @@
 *.user
 *.suo
 .vs/
+
+# TouchGFX generator caches and workstation-specific installation path
+/TouchGFX/generated/fonts/cache/
+/TouchGFX/generated/texts/cache/
+/TouchGFX/generated/user.config
