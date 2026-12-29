@@ -1,0 +1,23 @@
+# Build outputs and local caches
+/TouchGFX/build/
+/STM32CubeIDE/Debug/
+/STM32CubeIDE/Release/
+/STM32CubeIDE/.settings/language.settings.xml
+/EWARM/settings/
+/EWARM/NumberMerge/
+/EWARM/*.dep
+/EWARM/*.ewt
+/EWARM/*.ipcf
+/EWARM/*.custom_argvars
+/MDK-ARM/NumberMerge/
+/MDK-ARM/DebugConfig/
+/MDK-ARM/*.lst
+/MDK-ARM/*.out
+/MDK-ARM/*vguix.*
+/build/
+/TouchGFX/*_backup.touchgfx
+/Middlewares/ST/touchgfx_backup*/
+/backup_*.ioc
+*.user
+*.suo
+.vs/
