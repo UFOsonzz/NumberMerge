@@ -39,7 +39,6 @@ private:
     Joystick joystick;
     State state;
     uint32_t tickCount;
-    int bestScore;
     int ranking[5];
 
     void recordScore(int score);

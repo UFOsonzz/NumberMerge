@@ -67,5 +67,36 @@ int main()
     model.enterGame();
     assert(model.getScore() == 0);
     assert(model.getUndoCount() == 3);
-    std::puts("Model lifecycle and ranking tests passed.");
+    // An undone scoring move must not remain the session's best score.
+    Model undoModel;
+    undoModel.enterGame();
+    bool undidScoringMove = false;
+
+    for (int turn = 0; turn < 100; ++turn)
+    {
+        const int before = undoModel.getScore();
+        if (undoModel.move(directions[turn % 4]) &&
+            before > 0 && undoModel.getScore() > before && undoModel.hasUndo())
+        {
+            assert(undoModel.getBestScore() == undoModel.getScore());
+            assert(undoModel.undo());
+            assert(undoModel.getScore() == before);
+            assert(undoModel.getBestScore() == before);
+
+            undoModel.finishGame();
+            assert(undoModel.getRanking(0) == before);
+            assert(undoModel.getBestScore() == before);
+
+            // A fresh run preserves the highest previously completed score.
+            undoModel.enterGame();
+            assert(undoModel.getScore() == 0);
+            assert(undoModel.getBestScore() == before);
+            assert(undoModel.getRanking(0) == before);
+            undidScoringMove = true;
+            break;
+        }
+    }
+    assert(undidScoringMove);
+
+    std::puts("Model lifecycle, ranking and best score after undo tests passed.");
 }

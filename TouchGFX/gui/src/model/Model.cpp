@@ -9,7 +9,7 @@ extern volatile uint16_t joystick_data[2];
 
 Model::Model()
     : modelListener(0), game(), joystick(), state(State::Idle),
-      tickCount(0), bestScore(0), ranking{}
+      tickCount(0), ranking{}
 {
 }
 
@@ -91,11 +91,6 @@ bool Model::move(MoveDirection direction)
         return false;
     }
 
-    if (game.getScore() > bestScore)
-    {
-        bestScore = game.getScore();
-    }
-
     if (modelListener)
     {
         modelListener->boardChanged();
@@ -149,5 +144,6 @@ int Model::getScore() const
 
 int Model::getBestScore() const
 {
-    return bestScore;
+    const int currentScore = game.getScore();
+    return currentScore > ranking[0] ? currentScore : ranking[0];
 }
