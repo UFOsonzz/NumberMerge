@@ -20,13 +20,14 @@ public:
 
     MoveDirection read(uint16_t x, uint16_t y)
     {
-        const int center = 2048;
-        const int deadZone = 550;
-        const int trigger = 1100;
-        // The joystick is mounted with its axes rotated relative to the LCD.
+        // Rest values measured on the board, with the axes rotated relative to the LCD.
+        const int pa0Center = 2025;
+        const int pa5Center = 1800;
+        const int deadZone = 350;
+        const int trigger = 600;
         // PA5 increases to the right; PA0 decreases when moving down.
-        const int dx = static_cast<int>(y) - center;
-        const int dy = center - static_cast<int>(x);
+        const int dx = static_cast<int>(y) - pa5Center;
+        const int dy = pa0Center - static_cast<int>(x);
         const int absX = dx < 0 ? -dx : dx;
         const int absY = dy < 0 ? -dy : dy;
 

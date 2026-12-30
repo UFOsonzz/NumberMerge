@@ -25,6 +25,13 @@ int main()
     expectLine(board, 0, 0, 4, 4);
     assert(gained == 4);
 
+    // Regression: empty cells between two different numbers on the bottom row.
+    board = GameLogic::Board{{{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {4, 0, 0, 2}}};
+    assert(GameLogic::slide(board, MoveDirection::Right, gained));
+    assert(board.cells[3][0] == 0 && board.cells[3][1] == 0 &&
+           board.cells[3][2] == 4 && board.cells[3][3] == 2);
+    assert(gained == 0);
+
     board = GameLogic::Board{{{2}, {0}, {2}, {4}}};
     assert(GameLogic::slide(board, MoveDirection::Up, gained));
     assert(board.cells[0][0] == 4 && board.cells[1][0] == 4);
@@ -98,17 +105,20 @@ int main()
     game.reset(123);
     assert(game.getUndoCount() == 3);
 
+    // Use actual samples measured on the connected board, including axis coupling.
     Joystick joystick;
-    assert(joystick.read(0, 2048) == MoveDirection::None);
-    assert(joystick.read(2048, 2048) == MoveDirection::None);
-    assert(joystick.read(0, 2048) == MoveDirection::Down);
-    assert(joystick.read(0, 2048) == MoveDirection::None);
-    assert(joystick.read(2048, 2048) == MoveDirection::None);
-    assert(joystick.read(4095, 2048) == MoveDirection::Up);
-    joystick.read(2048, 2048);
-    assert(joystick.read(2048, 0) == MoveDirection::Left);
-    joystick.read(2048, 2048);
-    assert(joystick.read(2048, 4095) == MoveDirection::Right);
+    assert(joystick.read(2027, 2415) == MoveDirection::None);
+    assert(joystick.read(2025, 1768) == MoveDirection::None);
+    assert(joystick.read(2027, 2415) == MoveDirection::Right);
+    assert(joystick.read(2027, 3131) == MoveDirection::None);
+    assert(joystick.read(2026, 2200) == MoveDirection::None);
+    assert(joystick.read(2027, 3131) == MoveDirection::None);
+    assert(joystick.read(2024, 1695) == MoveDirection::None);
+    assert(joystick.read(2025, 555) == MoveDirection::Left);
+    assert(joystick.read(2030, 1908) == MoveDirection::None);
+    assert(joystick.read(4093, 2806) == MoveDirection::Up);
+    assert(joystick.read(2026, 1825) == MoveDirection::None);
+    assert(joystick.read(4, 1091) == MoveDirection::Down);
 
     std::puts("Game logic and joystick tests passed.");
 }

@@ -112,7 +112,7 @@ Joystick → ADC1 → DMA2 → joystick_data[2]
                       MoveDirection
 ```
 
-Hàm `Joystick::read()` sử dụng giá trị tâm khoảng 2048, vùng chết 550 và ngưỡng kích hoạt 1100 để nhận dạng hướng gạt. Phần mềm so sánh độ lệch tuyệt đối của hai trục và chọn hướng có độ lệch lớn hơn. Biến trạng thái `ready` bảo đảm mỗi lần gạt chỉ tạo một lượt di chuyển, sau đó joystick phải trở về vùng tâm để nhận thao tác tiếp theo.
+Hàm `Joystick::read()` sử dụng giá trị tâm của PA0 khoảng 2025 và PA5 khoảng 1800, được xác định bằng đo ADC trên board. Vùng chết 350 và ngưỡng kích hoạt 600 giúp nhận dạng hướng gạt ổn định với biên độ thực tế của joystick. Phần mềm so sánh độ lệch tuyệt đối của hai trục và chọn hướng có độ lệch lớn hơn. Biến trạng thái `ready` bảo đảm mỗi lần gạt chỉ tạo một lượt di chuyển, sau đó joystick phải trở về vùng tâm để nhận thao tác tiếp theo.
 
 ### 4.2. Thuật toán di chuyển và gộp ô
 
